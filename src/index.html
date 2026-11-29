@@ -45,6 +45,7 @@
           <a href="#media" class="nav-link" data-spy="media" data-i18n="nav.media">Media</a>
           <a href="#how-to-play" class="nav-link" data-spy="how-to-play" data-i18n="nav.how">How to play</a>
           <a href="#requirements" class="nav-link" data-spy="requirements" data-i18n="nav.req">Requirements</a>
+          <a href="https://wiki.opengea.tech/en/" class="nav-link" data-i18n="nav.wiki" data-i18n-attr="href:wiki.href">Wiki</a>
         </nav>
 
         <div class="flex items-center gap-2 sm:gap-3">
@@ -92,6 +93,7 @@
           <a href="#media" data-close-drawer class="w-full px-4 py-3 rounded-lg font-medium text-txt-primary hover:bg-panel hover:text-gold transition-colors flex items-center justify-between"><span data-i18n="nav.media">Media</span><span class="text-xs text-txt-muted" aria-hidden="true">→</span></a>
           <a href="#how-to-play" data-close-drawer class="w-full px-4 py-3 rounded-lg font-medium text-txt-primary hover:bg-panel hover:text-gold transition-colors flex items-center justify-between"><span data-i18n="nav.how">How to play</span><span class="text-xs text-txt-muted" aria-hidden="true">→</span></a>
           <a href="#requirements" data-close-drawer class="w-full px-4 py-3 rounded-lg font-medium text-txt-primary hover:bg-panel hover:text-gold transition-colors flex items-center justify-between"><span data-i18n="nav.req">Requirements</span><span class="text-xs text-txt-muted" aria-hidden="true">→</span></a>
+          <a href="https://wiki.opengea.tech/en/" data-close-drawer data-i18n-attr="href:wiki.href" class="w-full px-4 py-3 rounded-lg font-medium text-txt-primary hover:bg-panel hover:text-gold transition-colors flex items-center justify-between"><span data-i18n="nav.wiki">Wiki</span><span class="text-xs text-txt-muted" aria-hidden="true">→</span></a>
           <a href="#news" data-close-drawer class="w-full px-4 py-3 rounded-lg font-medium text-txt-primary hover:bg-panel hover:text-gold transition-colors flex items-center justify-between"><span data-i18n="nav.patches">Patch notes</span><span class="px-2 py-0.5 text-[10px] rounded bg-gold/20 text-gold font-mono">v<span data-rel="clientVersion">0.2.10</span></span></a>
         </nav>
       </div>
@@ -121,8 +123,11 @@
             <h1 class="type-h1 text-3xl sm:text-5xl text-txt-primary leading-tight mb-4" data-i18n="hero.title">YOUR ADVENTURE AWAITS IN OPENGEA.</h1>
             <p class="text-sm sm:text-base text-txt-secondary mb-6 leading-relaxed" data-i18n-html="hero.lead">Download the <span data-rel="launcherSize">66 MB</span> Opengea launcher: it installs the Opengea client, keeps it on the latest build and verifies your files. No .NET install, no admin rights.</p>
 
-            <div id="hero-cta" class="mb-6" data-cta>
-              <a href="https://github.com/launcher-client-dist/launcher/releases/latest/download/ClientLauncher.exe" class="inline-flex px-9 py-4 rounded-xl bg-gold text-bg font-bold text-lg shadow-gold-glow">DOWNLOAD LAUNCHER</a>
+            <div class="flex flex-wrap items-start gap-3 mb-6">
+              <div id="hero-cta" data-cta>
+                <a href="https://github.com/launcher-client-dist/launcher/releases/latest/download/ClientLauncher.exe" class="inline-flex px-9 py-4 rounded-xl bg-gold text-bg font-bold text-lg shadow-gold-glow">DOWNLOAD LAUNCHER</a>
+              </div>
+              <a href="https://wiki.opengea.tech/en/" data-i18n="nav.wiki" data-i18n-attr="href:wiki.href" class="w-full sm:w-auto px-7 py-4 rounded-xl bg-panel border border-border hover:border-gold/50 text-txt-primary font-semibold text-base sm:text-lg transition-colors inline-flex items-center justify-center">Wiki</a>
             </div>
 
             <!-- Latest patch highlights -->
@@ -517,6 +522,7 @@
                 <li><a href="#news" class="hover:text-txt-primary transition-colors" data-i18n="nav.news">News</a></li>
                 <li><a href="#media" class="hover:text-txt-primary transition-colors" data-i18n="nav.media">Media</a></li>
                 <li><a href="#how-to-play" class="hover:text-txt-primary transition-colors" data-i18n="nav.how">How to play</a></li>
+                <li><a href="https://wiki.opengea.tech/en/" class="hover:text-txt-primary transition-colors" data-i18n="nav.wiki" data-i18n-attr="href:wiki.href">Wiki</a></li>
                 <li><a href="/apogea/" class="hover:text-txt-primary transition-colors" data-i18n="footer.guides" data-i18n-attr="href:footer.guidesHref">Apogea guides</a></li>
                 <li><a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener" class="hover:text-txt-primary transition-colors">Discord</a></li>
               </ul>

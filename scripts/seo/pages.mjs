@@ -4,12 +4,12 @@
 // (<title>, ~60 chars), description (~155 chars), h1, intro (HTML), sections [[h2, HTML]], faq [[question, HTML]],
 // related [slugs]. Keep facts about Opengea only (no versions: they change every release; the home page has them).
 
-import { DOWNLOAD_URL, DISCORD_URL } from './template.mjs';
-import { GROUPS, TERMS } from './terms.mjs';
+import { DOWNLOAD_URL, DISCORD_URL, WIKI_URL } from './template.mjs';
 
 const dl = (text) => `<a href="${DOWNLOAD_URL}">${text}</a>`;
 const dc = (text) => `<a href="${DISCORD_URL}" target="_blank" rel="noopener">${text}</a>`;
 const p = (slug, text) => `<a href="/${slug}/">${text}</a>`;
+const wk = (lang, path, text) => `<a href="${WIKI_URL[lang]}${path}">${text}</a>`;
 
 const STEPS_EN = `<ol>
   <li><strong>Download the launcher</strong> (${dl('ClientLauncher.exe')}, about 66 MB, Windows 10/11 64-bit).</li>
@@ -68,6 +68,14 @@ export const PAGES = [
   <li>${p('apogea-discord', 'Apogea Discord')}: the community.</li>
   <li>${p('apogea-wiki', 'Apogea wiki')}: where to look things up.</li>
   <li>${p('apogea-steam', 'Apogea on Steam')} and ${p('apogea-private-server', 'Apogea private server')}.</li>
+</ul>`],
+      ['Game guides', `<p>Items, monsters, NPCs, places and the map live in the ${wk('en', '', 'Opengea wiki')}:</p><ul>
+  <li>${wk('en', 'items/', 'Items')}</li>
+  <li>${wk('en', 'monsters/', 'Monsters')}</li>
+  <li>${wk('en', 'npcs/', 'NPCs')}</li>
+  <li>${wk('en', 'places/', 'Places')}</li>
+  <li>${wk('en', 'map/', 'The map')}</li>
+  <li>${wk('en', 'guides/', 'Guides')}</li>
 </ul>`],
       ['How to start playing in 4 steps', STEPS_EN],
     ],
@@ -235,22 +243,25 @@ export const PAGES = [
   },
   {
     slug: 'apogea-wiki', lang: 'en', alt: 'pt/apogea-wiki', nav: 'Apogea wiki', eyebrow: 'Wiki',
-    title: 'Apogea wiki: items, monsters, quests and maps',
-    description: 'Where to look up Apogea items, monsters, NPCs, quests and maps, and where to ask when a wiki is not enough. Play Apogea free on Opengea.',
-    h1: 'Apogea wiki: where to look things up',
-    intro: '<p>Looking for an <strong>Apogea wiki</strong>? Players have built several databases of items, monsters, NPCs, quests and maps. Here is where to look, and where to ask when the wiki does not have the answer.</p>',
+    title: 'Apogea wiki: items, monsters, NPCs and maps | Opengea',
+    description: 'The Opengea wiki: Apogea items, monsters, NPCs, places and an interactive map, in English, Portuguese, Spanish and Chinese.',
+    h1: 'Apogea wiki: items, monsters, NPCs and maps',
+    intro: `<p>The <strong>Opengea wiki</strong> is where to look things up: every item, monster, NPC and place of the Opengea server, with the map. It comes in English, Portuguese, Spanish and Chinese.</p>
+<p><a href="${WIKI_URL.en}" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gold hover:bg-gold-hover text-bg font-bold no-underline">Open the wiki</a></p>`,
     sections: [
-      ['Community wikis and databases', `<ul>
-  <li><a href="https://apogeawiki.info/" target="_blank" rel="noopener">apogeawiki.info</a>: items, monsters, NPC shops and quest guides.</li>
-  <li><a href="https://apogea.fandom.com/" target="_blank" rel="noopener">Apogea Fandom wiki</a>: spells, classes and general pages.</li>
-  <li><a href="https://apogean.eu/" target="_blank" rel="noopener">apogean.eu</a>: monster stats, spells and an interactive map.</li>
-</ul>
-<p>These are made by players, not by Opengea. Some values can differ on our server, where fixes and balance changes are announced on the Discord.</p>`],
+      ['What the wiki holds', `<ul>
+  <li>${wk('en', 'items/', 'Items')}</li>
+  <li>${wk('en', 'monsters/', 'Monsters')}</li>
+  <li>${wk('en', 'npcs/', 'NPCs')}</li>
+  <li>${wk('en', 'places/', 'Places')}</li>
+  <li>${wk('en', 'map/', 'The map')}</li>
+  <li>${wk('en', 'guides/', 'Guides')}</li>
+</ul>`],
       ['When the wiki is not enough', `<p>Open a ticket on the ${dc('Opengea Discord')}: the team checks the game itself and answers with pictures of the place, the item or the NPC.</p>`],
     ],
     faq: [
-      ['Is there an interactive Apogea map?', '<p>Yes, apogean.eu has one. In tickets on the Discord, the team also sends map pictures and in-game screenshots of the spot you ask about.</p>'],
-      ['Where can I see who sells an item?', '<p>The wikis list NPC shops. On Opengea you can also check the Market at any depot for player offers and 30 days of price history.</p>'],
+      ['Is there an interactive map?', `<p>Yes, ${wk('en', 'map/', 'the wiki map')}. In tickets on the Discord, the team also sends pictures of the spot you ask about.</p>`],
+      ['Where can I see who sells an item?', `<p>Look the item up in the ${wk('en', 'items/', 'wiki')}. On Opengea you can also check the Market at any depot for player offers and 30 days of price history.</p>`],
     ],
     related: rel(EN_RELATED, 'apogea-wiki'),
   },
@@ -294,6 +305,14 @@ export const PAGES = [
   <li>${p('pt/apogea-discord', 'Discord do Apogea')}: a comunidade.</li>
   <li>${p('pt/apogea-wiki', 'Wiki do Apogea')}: onde pesquisar.</li>
   <li>${p('pt/apogea-servidor', 'Servidor de Apogea')}: o Opengea.</li>
+</ul>`],
+      ['Guias do jogo', `<p>Itens, monstros, NPCs, lugares e o mapa estão na ${wk('pt', '', 'wiki do Opengea')}:</p><ul>
+  <li>${wk('pt', 'itens/', 'Itens')}</li>
+  <li>${wk('pt', 'monstros/', 'Monstros')}</li>
+  <li>${wk('pt', 'npcs/', 'NPCs')}</li>
+  <li>${wk('pt', 'lugares/', 'Lugares')}</li>
+  <li>${wk('pt', 'mapa/', 'O mapa')}</li>
+  <li>${wk('pt', 'guias/', 'Guias')}</li>
 </ul>`],
       ['Como começar a jogar em 4 passos', STEPS_PT],
     ],
@@ -440,22 +459,25 @@ export const PAGES = [
   },
   {
     slug: 'pt/apogea-wiki', lang: 'pt-BR', alt: 'apogea-wiki', nav: 'Wiki do Apogea', eyebrow: 'Wiki',
-    title: 'Wiki do Apogea: itens, monstros, quests e mapas',
-    description: 'Onde pesquisar itens, monstros, NPCs, quests e mapas do Apogea, e onde perguntar quando a wiki não basta. Jogue Apogea de graça no Opengea.',
-    h1: 'Wiki do Apogea: onde pesquisar',
-    intro: '<p>Procurando uma <strong>wiki do Apogea</strong>? Os jogadores montaram várias bases de itens, monstros, NPCs, quests e mapas. Aqui está onde olhar, e onde perguntar quando a wiki não tem a resposta.</p>',
+    title: 'Wiki do Apogea: itens, monstros, NPCs e mapas | Opengea',
+    description: 'A wiki do Opengea: itens, monstros, NPCs, lugares e mapa interativo de Apogea, em português, inglês, espanhol e chinês.',
+    h1: 'Wiki do Apogea: itens, monstros, NPCs e mapas',
+    intro: `<p>A <strong>wiki do Opengea</strong> é onde pesquisar: todos os itens, monstros, NPCs e lugares do servidor Opengea, com o mapa. Ela existe em português, inglês, espanhol e chinês.</p>
+<p><a href="${WIKI_URL.pt}" class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-gold hover:bg-gold-hover text-bg font-bold no-underline">Abrir a wiki</a></p>`,
     sections: [
-      ['Wikis e bases da comunidade', `<ul>
-  <li><a href="https://apogeawiki.info/" target="_blank" rel="noopener">apogeawiki.info</a>: itens, monstros, lojas de NPC e guias de quest.</li>
-  <li><a href="https://apogea.fandom.com/" target="_blank" rel="noopener">Wiki Apogea no Fandom</a>: magias, classes e páginas gerais.</li>
-  <li><a href="https://apogean.eu/" target="_blank" rel="noopener">apogean.eu</a>: atributos de monstros, magias e mapa interativo.</li>
-</ul>
-<p>Essas wikis são feitas por jogadores, não pelo Opengea. Alguns valores podem ser diferentes no nosso servidor, onde correções e mudanças de balanceamento são avisadas no Discord.</p>`],
+      ['O que tem na wiki', `<ul>
+  <li>${wk('pt', 'itens/', 'Itens')}</li>
+  <li>${wk('pt', 'monstros/', 'Monstros')}</li>
+  <li>${wk('pt', 'npcs/', 'NPCs')}</li>
+  <li>${wk('pt', 'lugares/', 'Lugares')}</li>
+  <li>${wk('pt', 'mapa/', 'O mapa')}</li>
+  <li>${wk('pt', 'guias/', 'Guias')}</li>
+</ul>`],
       ['Quando a wiki não basta', `<p>Abra um ticket no ${dc('Discord do Opengea')}: a equipe confere no próprio jogo e responde com fotos do lugar, do item ou do NPC.</p>`],
     ],
     faq: [
-      ['Tem mapa interativo do Apogea?', '<p>Tem, no apogean.eu. Nos tickets do Discord a equipe também manda fotos do mapa e do jogo mostrando o lugar que você perguntou.</p>'],
-      ['Onde vejo quem vende um item?', '<p>As wikis listam as lojas de NPC. No Opengea você também pode olhar o Market em qualquer depot, com as ofertas dos jogadores e 30 dias de histórico de preço.</p>'],
+      ['Tem mapa interativo?', `<p>Tem, ${wk('pt', 'mapa/', 'o mapa da wiki')}. Nos tickets do Discord a equipe também manda fotos do lugar que você perguntou.</p>`],
+      ['Onde vejo quem vende um item?', `<p>Procure o item na ${wk('pt', 'itens/', 'wiki')}. No Opengea você também pode olhar o Market em qualquer depot, com as ofertas dos jogadores e 30 dias de histórico de preço.</p>`],
     ],
     related: rel(PT_RELATED, 'pt/apogea-wiki'),
   },
@@ -481,37 +503,3 @@ export const PAGES = [
     related: rel(PT_RELATED, 'pt/apogea-servidor'),
   },
 ];
-
-// ---------------------------------------------------------------- the long tail (terms.mjs)
-const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
-const clip = (s, n) => (s.length <= n ? s : `${s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[.,:;!?]+$/, '')}…`);
-const titleOf = (h1) => (h1.length <= 48 ? `${h1} | Opengea` : h1);
-
-const termPages = TERMS.map(([slug, nav, h1, intro, group], i) => {
-  const siblings = TERMS.filter((t) => t[4] === group && t[0] !== slug).map((t) => t[0]);
-  const at = Math.max(0, TERMS.filter((t) => t[4] === group).findIndex((t) => t[0] === slug));
-  const near = [...siblings.slice(at), ...siblings.slice(0, at)].slice(0, 3);
-  return {
-    slug, lang: 'en', nav, eyebrow: GROUPS[group].nav, title: titleOf(h1),
-    description: clip(`${plain(intro)} Play Apogea free on Opengea.`, 155), h1, intro, sections: [], faq: [],
-    related: [GROUPS[group].slug, ...near], group,
-  };
-});
-
-const groupHubs = Object.entries(GROUPS).filter(([, g]) => g.h1).map(([key, g]) => {
-  const members = termPages.filter((t) => t.group === key);
-  return {
-    slug: g.slug, lang: 'en', nav: g.nav, eyebrow: 'Apogea guides', title: titleOf(g.h1),
-    description: clip(`${plain(g.intro)} Play Apogea free on Opengea.`, 155), h1: g.h1, intro: g.intro,
-    sections: [[g.nav, `<ul>${members.map((m) => `<li>${p(m.slug, m.nav)}</li>`).join('')}</ul>`]], faq: [],
-    related: ['apogea', ...Object.values(GROUPS).map((x) => x.slug).filter((s) => s !== g.slug)].slice(0, 4),
-  };
-});
-
-// The classes page is the classes group's hub; the main hub links every group hub.
-const classesPage = PAGES.find((x) => x.slug === 'apogea-classes');
-classesPage.sections.push(['Class guides', `<ul>${termPages.filter((t) => t.group === 'classes').map((m) => `<li>${p(m.slug, m.nav)}</li>`).join('')}</ul>`]);
-const hubPage = PAGES.find((x) => x.slug === 'apogea');
-hubPage.sections.splice(1, 0, ['Guides by topic', `<ul>${Object.values(GROUPS).map((g) => `<li>${p(g.slug, g.nav)}</li>`).join('')}</ul>`]);
-
-PAGES.push(...groupHubs, ...termPages);
