@@ -4,11 +4,12 @@
 
 export const SITE = 'https://opengea.tech';
 export const DOWNLOAD_URL = 'https://github.com/launcher-client-dist/launcher/releases/latest/download/ClientLauncher.exe';
+export const WIKI_URL = { en: 'https://wiki.opengea.tech/en/', 'pt-BR': 'https://wiki.opengea.tech/pt/', pt: 'https://wiki.opengea.tech/pt/' };
 export const DISCORD_URL = 'https://discord.gg/a8VQhTh5tE';
 
 const UI = {
   en: {
-    home: 'Home', guides: 'Apogea guides', how: 'How to play', download: 'Download',
+    wiki: 'Wiki', home: 'Home', guides: 'Apogea guides', how: 'How to play', download: 'Download',
     downloadLauncher: 'Download the launcher', discord: 'Join the Discord',
     ctaTitle: 'Play Apogea now on Opengea', ctaText: 'Free, no donations. Windows 10/11. The launcher installs the game, keeps it updated and verifies your files.',
     faq: 'Frequently asked questions', related: 'More Apogea guides', langLink: 'Português', langLabel: 'Ler em português',
@@ -17,7 +18,7 @@ const UI = {
     legal: 'Legal', legalNotice: 'Legal notice', rules: 'Rules', terms: 'Terms of use', privacy: 'Privacy', game: 'Game', menu: 'Menu',
   },
   'pt-BR': {
-    home: 'Início', guides: 'Guias de Apogea', how: 'Como jogar', download: 'Baixar',
+    wiki: 'Wiki', home: 'Início', guides: 'Guias de Apogea', how: 'Como jogar', download: 'Baixar',
     downloadLauncher: 'Baixar o launcher', discord: 'Entrar no Discord',
     ctaTitle: 'Jogue Apogea agora no Opengea', ctaText: 'De graça, sem doações. Windows 10/11. O launcher instala o jogo, mantém tudo atualizado e confere os seus arquivos.',
     faq: 'Perguntas frequentes', related: 'Mais guias de Apogea', langLink: 'English', langLabel: 'Read in English',
@@ -103,6 +104,7 @@ export function render(page, bySlug, versions) {
             <p class="text-sm text-txt-secondary mb-5">${t.ctaText}</p>
             <div class="flex flex-col sm:flex-row gap-3">
               <a href="${DOWNLOAD_URL}" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold hover:bg-gold-hover active:bg-gold-pressed text-bg font-bold shadow-gold-glow transition-colors">${t.downloadLauncher}</a>
+              <a href="${WIKI_URL[page.lang]}" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-panel border border-border hover:border-gold/50 text-txt-primary font-semibold transition-colors">${t.wiki}</a>
               <a href="${DISCORD_URL}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-panel border border-border hover:border-gold/50 text-txt-primary font-semibold transition-colors">${t.discord}</a>
             </div>
           </aside>`;
@@ -143,6 +145,7 @@ export function render(page, bySlug, versions) {
           <a href="${home}" class="nav-link">${t.home}</a>
           <a href="${href(hub)}" class="nav-link"${page.slug === hub ? ' aria-current="true"' : ''}>${t.guides}</a>
           <a href="/#how-to-play" class="nav-link">${t.how}</a>
+          <a href="${WIKI_URL[page.lang]}" class="nav-link">${t.wiki}</a>
           <a href="${DISCORD_URL}" target="_blank" rel="noopener" class="nav-link">Discord</a>
         </nav>
         <div class="flex items-center gap-2 sm:gap-3">
@@ -183,6 +186,7 @@ export function render(page, bySlug, versions) {
               <ul class="space-y-2.5 text-txt-secondary">
                 <li><a href="${DOWNLOAD_URL}" class="hover:text-txt-primary transition-colors">${t.downloadLauncher}</a></li>
                 <li><a href="/#how-to-play" class="hover:text-txt-primary transition-colors">${t.how}</a></li>
+                <li><a href="${WIKI_URL[page.lang]}" class="hover:text-txt-primary transition-colors">${t.wiki}</a></li>
                 <li><a href="${DISCORD_URL}" target="_blank" rel="noopener" class="hover:text-txt-primary transition-colors">Discord</a></li>
               </ul>
             </div>
