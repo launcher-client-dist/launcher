@@ -38,6 +38,13 @@ Published at https://opengea.tech/ (since 2026-11-04; before it, play.apogea.dpd
 `launcher-client-dist/launcher` (this source lives on its `site` branch; `main` and the releases are untouched).
 To deploy: `npm run build`, then push `dist/` to `gh-pages` (`npm run deploy`).
 
+**Push to `site` before you deploy, and pull it before the next one.** The deploy replaces whatever is live, so
+`scripts/deploy.mjs` stops unless the working tree is clean, HEAD is exactly `origin/site`, and the live `gh-pages`
+tip is a `Deploy site <sha>` commit whose `<sha>` is in HEAD's history. A site deployed from a source that never
+reached `site`, or an edit made straight on `gh-pages`, would otherwise be wiped by the next deploy (it happened on
+2026-12-02). The push uses `--force-with-lease`, so two deploys at once cannot overwrite each other either. Only
+after checking what the live tip holds, `SITE_DEPLOY_OVER=<that sha> npm run deploy` replaces it once.
+
 The deploy replaces `gh-pages` with a fresh commit, so the custom domain lives in `src/CNAME`: without it in the
 build, GitHub Pages drops the domain and the site falls back to https://launcher-client-dist.github.io/launcher/.
 The domain's DNS (Cloudflare, zone opengea.tech) is the apex's four GitHub Pages A records (185.199.108-111.153),
