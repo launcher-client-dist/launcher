@@ -15,7 +15,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 88px; }
-html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Rubik, "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Rubik, "Noto Sans SC", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 body { overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 img { display: block; }
@@ -24,7 +24,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 strong { color: var(--heading); font-weight: 600; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
 .wrap { max-width: calc(var(--w) + 2 * var(--gut)); margin: 0 auto; padding: 0 var(--gut); }
-.px { font-family: "Pixelify Sans", "Courier New", monospace; font-weight: 400; letter-spacing: .01em; }
+.px { font-family: "Pixelify Sans", "Noto Sans SC", "Courier New", monospace; font-weight: 400; letter-spacing: .01em; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .eyebrow::before { content: ""; width: 18px; height: 2px; background: currentColor; border-radius: 2px; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; padding: 8px 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; }

@@ -1,6 +1,8 @@
 /* Opengea website: the home page (four doors, news carousel, world grid) and the shared bits of legal.html.
- * No framework, no cookies. The only network calls are to the public GitHub API, for the latest release numbers;
- * when that fails the values baked in below (and in the HTML) stay. */
+ * No framework, no cookies. The only network calls are to the public GitHub API, for the latest release numbers
+ * (when that fails the values baked in below, and in the HTML, stay), and, in Chinese only, the Noto Sans SC web
+ * font from Google Fonts (loaded once the page is in zh; the other languages never touch it).
+ * Languages: pt-BR, en, es, zh. legal.html has its text in pt-BR and en only; in es/zh it shows the English text. */
 (() => {
   'use strict';
 
@@ -25,19 +27,20 @@
    *   img:     a file in assets/img/home/ (no extension); fit 'contain' for a window or portrait shot, pos to crop
    *   lineup:  monster renders standing in a row (wiki renders), each with its place in the picture
    *   pending: true while the game picture is missing: the slide shows a marked grey panel instead
-   *   names:   chips linking wiki pages ([label, en path, pt path]); link: the slide's button ([en path, pt path]) */
+   *   names:   chips linking wiki pages ([name key, en path, pt path, es path]; zh uses the en path);
+   *            link: the slide's button ([en path, pt path, es path]) */
   const SLIDES = [
     {
       key: 'bosses',
       img: 'boss-fight',
       pos: '50% 58%',
       names: [
-        ['The Blackhat', 'monsters/the-blackhat', 'monstros/o-chapeu-negro'],
-        ['Queen Zoe', 'monsters/queen-zoe', 'monstros/rainha-zoe'],
-        ['The Broodmother', 'monsters/the-broodmother', 'monstros/a-mae-da-ninhada'],
-        ['The Gardener', 'monsters/the-gardener', 'monstros/o-jardineiro']
+        ['the-blackhat', 'monsters/the-blackhat', 'monstros/o-chapeu-negro', 'monstruos/el-sombrero-negro'],
+        ['queen-zoe', 'monsters/queen-zoe', 'monstros/rainha-zoe', 'monstruos/reina-zoe'],
+        ['the-broodmother', 'monsters/the-broodmother', 'monstros/a-mae-da-ninhada', 'monstruos/la-madre-de-la-cria'],
+        ['the-gardener', 'monsters/the-gardener', 'monstros/o-jardineiro', 'monstruos/el-jardinero']
       ],
-      link: ['monsters', 'monstros']
+      link: ['monsters', 'monstros', 'monstruos']
     },
     { key: 'forge', img: 'forge', fit: 'contain', thumbPos: '50% 8%', thumbSize: '150%' },
     { key: 'mounts', img: 'mounts' },
@@ -325,8 +328,273 @@
       'legal.privacy': 'Privacidade',
       'legal.privacyDesc': 'O que é guardado, e o que nunca sai daqui',
       'legal.metaTitle': 'Legal — Opengea'
+    },
+    es: {
+      'meta.title': 'Opengea — Launcher y cliente del juego',
+      'home.metaTitle': 'Opengea — Juega en el navegador o en Windows',
+      'skip': 'Saltar al contenido',
+      'brand.tagline': 'Launcher y<br/>cliente del juego',
+      'nav.label': 'Principal',
+      'nav.home': 'Inicio',
+      'nav.news': 'Novedades',
+      'nav.world': 'El mundo',
+      'nav.media': 'El mundo',
+      'nav.how': 'Cómo jugar',
+      'nav.req': 'Requisitos',
+      'nav.wiki': 'Wiki',
+      'nav.legal': 'Legal',
+      'wiki.href': `${WIKI}/es/`,
+      'lang.code': 'PT',
+      'lang.switch': 'Mudar para português',
+      'lang.label': 'Idioma',
+      'menu.open': 'Abrir menú',
+      'menu.close': 'Cerrar menú',
+      'menu.label': 'Menú',
+      'cta.short': 'Descargar',
+      'cta.drawer': 'Descargar el launcher',
+      'cta.otherOs': 'Opengea para Windows 10/11 (64 bits). En este dispositivo, juega en el navegador.',
+      'os.windows': 'Windows 10/11',
+      'top.play': 'Jugar<span class="long"> ahora</span>',
+      'hero.eyebrow': 'RPG online de mundo abierto',
+      'hero.h1': 'Tu aventura empieza<br />en <b>Opengea</b>',
+      'hero.sub': 'Elige una de las cuatro puertas. La forma más rápida es jugar en el navegador, sin descargar nada.',
+      'door.play.badge': 'Más rápido',
+      'door.play.title': 'Jugar en el navegador',
+      'door.play.text': 'Ábrelo, entra con tu cuenta y da tu primer paso ahora.',
+      'door.play.meta': 'play.opengea.tech · sin instalar',
+      'door.play.btn': 'Jugar ahora',
+      'door.dl.badge': 'La mejor experiencia',
+      'door.dl.title': 'Descargar el juego',
+      'door.dl.text': 'El juego completo en Windows, siempre actualizado por el launcher.',
+      'door.dl.btn': 'Descargar para Windows',
+      'door.wiki.badge': 'En 4 idiomas',
+      'door.wiki.text': 'Monstruos, objetos, lugares y misiones, con mapa.',
+      'door.wiki.btn': 'Abrir la Wiki',
+      'door.dc.badge': 'Comunidad',
+      'door.dc.text': 'Encuentra un grupo, resuelve dudas y habla con el equipo.',
+      'door.dc.meta': 'Servidor de la comunidad',
+      'door.dc.btn': 'Unirse al Discord',
+      'news.eyebrow': 'Novedades',
+      'news.title': 'Qué hay de nuevo en Opengea',
+      'carousel.role': 'carrusel',
+      'carousel.prev': 'Diapositiva anterior',
+      'carousel.next': 'Diapositiva siguiente',
+      'carousel.go': 'Diapositiva {n}: {title}',
+      'carousel.pending': 'Imagen del juego pendiente',
+      'carousel.pendingShort': 'imagen pendiente',
+      'slide.bosses.tag': 'Jefes',
+      'slide.bosses.title': 'Jefes que piden un grupo',
+      'slide.bosses.text': 'Cada uno guarda su rincón del mapa. Reúne a tus amigos y ve por ellos.',
+      'slide.bosses.cta': 'Ver los jefes en la Wiki',
+      'slide.forge.tag': 'La Forja',
+      'slide.forge.title': 'Forja tu equipo',
+      'slide.forge.text': 'Lleva tu equipo al yunque y sube la rareza de cada pieza.',
+      'slide.mounts.tag': 'Monturas',
+      'slide.mounts.title': 'Cruza el mundo a lomos de tu montura',
+      'slide.mounts.text': 'Elige tu montura y recorre los caminos de Opengea.',
+      'slide.cart.tag': 'Carreta del Oso',
+      'slide.cart.title': 'La Carreta del Oso',
+      'slide.cart.text': 'Un oso, una carreta y el camino por delante.',
+      'slide.houses.tag': 'Casas',
+      'slide.houses.title': 'Una casa para llamar tuya',
+      'slide.houses.text': 'Casas en las ciudades de Opengea, esperando a sus dueños.',
+      'slide.analyzers.tag': 'Analizadores',
+      'slide.analyzers.title': 'Analizadores de caza',
+      'slide.analyzers.text': 'Mira tu daño, tu botín y tu experiencia por hora mientras cazas.',
+      'world.eyebrow': 'El mundo',
+      'world.title': 'A quién vas a encontrar',
+      'world.text': 'Desde los caminos cerca de la ciudad hasta las cuevas más profundas.',
+      'world.all': 'Ver todos en la Wiki',
+      'how.eyebrow': 'Cómo jugar',
+      'how.title': 'Entra en Opengea en 3 pasos',
+      'how.lead': 'En el navegador solo abre play.opengea.tech. En Windows, el launcher instala, actualiza y verifica el juego por ti.',
+      'how.1.title': 'Descarga el launcher',
+      'how.1.text': 'Descarga <code>ClientLauncher.exe</code> (<span data-rel="launcherSize"></span>, Windows x64) desde las versiones oficiales en GitHub. No hace falta instalar .NET.',
+      'how.2.title': 'Ábrelo e instala',
+      'how.2.text': 'Se instala para tu usuario (sin administrador), descarga el cliente v<span data-rel="clientVersion"></span> (<span data-rel="clientSize"></span>) y comprueba su SHA-256.',
+      'how.3.title': 'Crea tu cuenta y juega',
+      'how.3.text': 'Crea tu cuenta directamente en el cliente del juego, entra y juega. El launcher mantiene el cliente actualizado y puede verificar o reparar tus archivos en cualquier momento.',
+      'blocked.title': '¿Windows bloqueó el launcher?',
+      'blocked.text': 'En algunos PC con Windows 11, el <strong>Control inteligente de aplicaciones</strong> avisa de que bloqueó una aplicación que puede no ser segura. Bloquea los programas cuyo editor no puede verificar, y nuestro launcher aún no está firmado. El mensaje no significa que se haya encontrado un virus, y esa ventana no tiene la opción "Ejecutar de todas formas". Estamos trabajando en ello.',
+      'blocked.smartscreen': 'Si el mensaje dice "Windows protegió su PC", es SmartScreen: haz clic en <strong>Más información</strong> y luego en <strong>Ejecutar de todas formas</strong>.',
+      'blocked.source': 'Descarga el launcher solo desde opengea.tech, nunca desde otros sitios ni desde archivos enviados por chat.',
+      'blocked.otherpc': 'Si tienes otro PC con Windows sin ese control, puedes jugar en él.',
+      'blocked.help': '¿Dudas? Habla con nosotros en el <a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a>.',
+      'blocked.nonprofit': 'Opengea es gratuito y sin ánimo de lucro: no vendemos nada y no aceptamos donaciones.',
+      'req.eyebrow': 'Lo que necesitas',
+      'req.title': 'Requisitos del sistema',
+      'req.lead': 'El launcher y el cliente del juego funcionan en Windows. Para jugar en el navegador, no hace falta instalar nada.',
+      'req.launcher': 'Launcher',
+      'req.client': 'Cliente del juego',
+      'req.os': 'Sistema',
+      'req.osValue': 'Windows 10 / 11 (64 bits)',
+      'req.download': 'Descarga',
+      'req.runtime': 'Runtime',
+      'req.runtimeValue': 'Autónomo, sin instalar .NET',
+      'req.perm': 'Permisos',
+      'req.permValue': 'Se instala por usuario, sin administrador',
+      'req.copy': 'Copiar',
+      'req.copied': 'SHA-256 copiado al portapapeles',
+      'req.copyFailed': 'No se pudo copiar; selecciona el hash',
+      'req.installed': 'Tamaño instalado',
+      'req.free': 'Espacio libre para instalar',
+      'req.freeValue': '≈ 1,3 GB (durante la instalación)',
+      'req.updates': 'Actualizaciones',
+      'req.updatesValue': 'Automáticas, mediante el launcher',
+      'community.launcher': 'Último launcher',
+      'footer.about': 'Un cliente y servidor de juego hechos por la comunidad, con un launcher propio que instala, actualiza y verifica el juego.',
+      'footer.game': 'Juego',
+      'footer.guides': 'Guías de Apogea',
+      'footer.guidesHref': '/apogea/',
+      'footer.releases': 'Versiones',
+      'footer.legal': 'Legal',
+      'footer.legalNote': 'Sin ánimo de lucro · 100% gratuito · sin donaciones',
+      'footer.disclaimer': 'Opengea es un proyecto comunitario sin ánimo de lucro: 100% gratuito, sin donaciones. Es un proyecto no oficial, hecho por fans, sin afiliación ni respaldo de ningún estudio o distribuidora de juegos.',
+      'legal.notice': 'Aviso legal',
+      'legal.rules': 'Reglas',
+      'legal.terms': 'Términos de uso',
+      'legal.privacy': 'Privacidad'
+    },
+    zh: {
+      'meta.title': 'Opengea — 启动器与游戏客户端',
+      'home.metaTitle': 'Opengea — 在浏览器或 Windows 上开玩',
+      'skip': '跳到正文',
+      'brand.tagline': '启动器与<br/>游戏客户端',
+      'nav.label': '主导航',
+      'nav.home': '首页',
+      'nav.news': '最新动态',
+      'nav.world': '游戏世界',
+      'nav.media': '游戏世界',
+      'nav.how': '如何开始',
+      'nav.req': '系统要求',
+      'nav.wiki': 'Wiki',
+      'nav.legal': '法律信息',
+      'wiki.href': `${WIKI}/zh/`,
+      'lang.code': 'PT',
+      'lang.switch': 'Mudar para português',
+      'lang.label': '语言',
+      'menu.open': '打开菜单',
+      'menu.close': '关闭菜单',
+      'menu.label': '菜单',
+      'cta.short': '下载',
+      'cta.drawer': '下载启动器',
+      'cta.otherOs': 'Opengea 适用于 Windows 10/11（64 位）。在此设备上，请在浏览器中游玩。',
+      'os.windows': 'Windows 10/11',
+      'top.play': '<span class="long">立即</span>开玩',
+      'hero.eyebrow': '开放世界在线 RPG',
+      'hero.h1': '你的冒险，从<br /><b>Opengea</b> 开始',
+      'hero.sub': '四扇门任你选。最快的方式是直接在浏览器里玩，无需下载。',
+      'door.play.badge': '最快',
+      'door.play.title': '在浏览器中游玩',
+      'door.play.text': '打开网页，登录账号，立刻迈出第一步。',
+      'door.play.meta': 'play.opengea.tech · 无需安装',
+      'door.play.btn': '立即开玩',
+      'door.dl.badge': '最佳体验',
+      'door.dl.title': '下载游戏',
+      'door.dl.text': '完整游戏运行于 Windows，由启动器始终保持最新。',
+      'door.dl.btn': '下载 Windows 版',
+      'door.wiki.badge': '提供 4 种语言',
+      'door.wiki.text': '怪物、物品、地点与任务，附带地图。',
+      'door.wiki.btn': '打开 Wiki',
+      'door.dc.badge': '社区',
+      'door.dc.text': '找到队伍，提出问题，与团队交流。',
+      'door.dc.meta': '社区服务器',
+      'door.dc.btn': '加入 Discord',
+      'news.eyebrow': '最新动态',
+      'news.title': 'Opengea 有什么新鲜事',
+      'carousel.role': '轮播',
+      'carousel.prev': '上一张',
+      'carousel.next': '下一张',
+      'carousel.go': '第 {n} 张：{title}',
+      'carousel.pending': '游戏截图待补',
+      'carousel.pendingShort': '截图待补',
+      'slide.bosses.tag': '首领',
+      'slide.bosses.title': '需要组队才能挑战的首领',
+      'slide.bosses.text': '每一位都镇守着地图的一隅。召集好友，前去挑战。',
+      'slide.bosses.cta': '在 Wiki 查看首领',
+      'slide.forge.tag': '锻造',
+      'slide.forge.title': '锻造你的装备',
+      'slide.forge.text': '把装备带到铁砧前，提升每件装备的稀有度。',
+      'slide.mounts.tag': '坐骑',
+      'slide.mounts.title': '骑着坐骑踏遍世界',
+      'slide.mounts.text': '选一匹坐骑，踏上 Opengea 的道路。',
+      'slide.cart.tag': '熊车',
+      'slide.cart.title': '熊车',
+      'slide.cart.text': '一头熊，一辆车，前方是漫漫长路。',
+      'slide.houses.tag': '房屋',
+      'slide.houses.title': '属于你自己的房子',
+      'slide.houses.text': 'Opengea 各城镇里的房屋，正等待它们的主人。',
+      'slide.analyzers.tag': '分析器',
+      'slide.analyzers.title': '狩猎分析器',
+      'slide.analyzers.text': '狩猎时实时查看每小时的伤害、战利品与经验。',
+      'world.eyebrow': '游戏世界',
+      'world.title': '你将遇见谁',
+      'world.text': '从城镇附近的道路，到最深的洞穴。',
+      'world.all': '在 Wiki 查看全部',
+      'how.eyebrow': '如何开始',
+      'how.title': '3 步进入 Opengea',
+      'how.lead': '在浏览器中，只需打开 play.opengea.tech。在 Windows 上，启动器会为你安装、更新并校验游戏。',
+      'how.1.title': '下载启动器',
+      'how.1.text': '从 GitHub 官方发布页下载 <code>ClientLauncher.exe</code>（<span data-rel="launcherSize"></span>，Windows x64）。无需安装 .NET。',
+      'how.2.title': '打开并安装',
+      'how.2.text': '它会为你的用户账户安装（无需管理员权限），然后下载客户端 v<span data-rel="clientVersion"></span>（<span data-rel="clientSize"></span>）并校验其 SHA-256。',
+      'how.3.title': '创建账号，开始游戏',
+      'how.3.text': '直接在游戏客户端里创建账号，登录即可游玩。启动器会让客户端保持最新，并可随时校验或修复你的文件。',
+      'blocked.title': 'Windows 拦截了启动器？',
+      'blocked.text': '在部分 Windows 11 电脑上，<strong>智能应用控制</strong>会提示已“阻止可能不安全的应用”。它会拦截无法验证发布者的程序，而我们的启动器目前尚未签名。该提示并不表示检测到病毒，且这个窗口没有“仍要运行”按钮。我们正在解决这个问题。',
+      'blocked.smartscreen': '如果提示的是“Windows 已保护你的电脑”，那是 SmartScreen：点击<strong>更多信息</strong>，再点击<strong>仍要运行</strong>。',
+      'blocked.source': '请只从 opengea.tech 下载启动器，切勿从其他网站或聊天中发来的文件下载。',
+      'blocked.otherpc': '如果你有另一台没有智能应用控制的 Windows 电脑，可以在那台电脑上玩。',
+      'blocked.help': '有疑问？欢迎到 <a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a> 找我们。',
+      'blocked.nonprofit': 'Opengea 完全免费且非营利：我们不卖任何东西，也不接受捐赠。',
+      'req.eyebrow': '你需要什么',
+      'req.title': '系统要求',
+      'req.lead': '启动器和游戏客户端运行于 Windows。在浏览器中游玩则无需安装任何东西。',
+      'req.launcher': '启动器',
+      'req.client': '游戏客户端',
+      'req.os': '系统',
+      'req.osValue': 'Windows 10 / 11（64 位）',
+      'req.download': '下载大小',
+      'req.runtime': '运行时',
+      'req.runtimeValue': '自带运行时，无需安装 .NET',
+      'req.perm': '权限',
+      'req.permValue': '按用户安装，无需管理员权限',
+      'req.copy': '复制',
+      'req.copied': 'SHA-256 已复制到剪贴板',
+      'req.copyFailed': '无法复制，请手动选中哈希值',
+      'req.installed': '安装后大小',
+      'req.free': '安装所需可用空间',
+      'req.freeValue': '约 1.3 GB（安装期间）',
+      'req.updates': '更新',
+      'req.updatesValue': '由启动器自动更新',
+      'community.launcher': '最新启动器',
+      'footer.about': '由社区制作的游戏客户端与服务器，配有可安装、更新并校验游戏的专属启动器。',
+      'footer.game': '游戏',
+      'footer.guides': 'Apogea 指南',
+      'footer.guidesHref': '/apogea/',
+      'footer.releases': '版本',
+      'footer.legal': '法律信息',
+      'footer.legalNote': '非营利 · 100% 免费 · 无捐赠',
+      'footer.disclaimer': 'Opengea 是非营利的社区项目：100% 免费，不接受捐赠。这是一个非官方的爱好者项目，与任何游戏工作室或发行商均无关联，也未获其认可。',
+      'legal.notice': '法律声明',
+      'legal.rules': '规则',
+      'legal.terms': '使用条款',
+      'legal.privacy': '隐私'
     }
   };
+
+  // Names of the monsters and places in the grid and the boss chips: the game's own names (English, as the PT page
+  // already shows them); only zh swaps them for the wiki's Chinese names.
+  const NAMES = {
+    'wolf': ['Wolf', '狼'], 'goblin': ['Goblin', '哥布林'], 'skeleton': ['Skeleton', '骷髅'], 'orc-infantry': ['Orc Infantry', '兽人步兵'],
+    'cave-troll': ['Cave Troll', '洞穴巨魔'], 'minotaur': ['Minotaur', '牛头怪'],
+    'the-blackhat': ['The Blackhat', '黑帽客'], 'queen-zoe': ['Queen Zoe', '佐伊女王'], 'the-broodmother': ['The Broodmother', '孵育之母'], 'the-gardener': ['The Gardener', '园丁'],
+    'vecan': ['Vecan', '维坎'], 'dorosam': ['Dorosam', '多罗萨姆'], 'nordha': ['Nordha', '诺尔达']
+  };
+  for (const [k, [en, zh]] of Object.entries(NAMES)) {
+    for (const code of ['en', 'pt-BR', 'es']) STRINGS[code][`name.${k}`] = en;
+    STRINGS.zh[`name.${k}`] = zh;
+  }
 
   /* ------------------------------------------------------------------ */
   /* Helpers                                                            */
@@ -340,21 +608,34 @@
     set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } }
   };
 
+  const HOME_LANGS = ['pt-BR', 'en', 'es', 'zh'];
+  const isHome = Boolean($('#carousel'));
+
   let lang = (() => {
     const saved = storage.get('opengea.lang');
-    if (saved && STRINGS[saved]) return saved;
-    return (navigator.language || 'en').toLowerCase().startsWith('pt') ? 'pt-BR' : 'en';
+    let l;
+    if (saved && HOME_LANGS.includes(saved)) l = saved;
+    else {
+      const nav = (navigator.language || 'en').toLowerCase();
+      l = nav.startsWith('pt') ? 'pt-BR' : nav.startsWith('es') ? 'es' : nav.startsWith('zh') ? 'zh' : 'en';
+    }
+    // legal.html only has pt-BR and en text: es/zh show the English one (the saved choice is kept).
+    return !isHome && l !== 'pt-BR' ? 'en' : l;
   })();
+  // Where the language is a home-page choice but the page has no such text: the language of the text blocks.
+  const blockLang = () => (lang === 'pt-BR' ? 'pt-BR' : 'en');
 
   const t = (key, vars = {}) => {
     const s = (STRINGS[lang] && STRINGS[lang][key]) ?? STRINGS.en[key] ?? key;
     return s.replace(/\{(\w+)\}/g, (_, k) => vars[k] ?? '');
   };
 
-  // A wiki page in the current language: paths are "en path|pt path" (both empty = the wiki's front page).
-  const wikiUrl = (en, pt) => {
-    const p = lang === 'en' ? en : pt;
-    return `${WIKI}/${lang === 'en' ? 'en' : 'pt'}/${p ? `${p}/` : ''}`;
+  // A wiki page in the current language: paths are "en path|pt path|es path" (all empty = the wiki's front page).
+  // The zh wiki uses the English paths.
+  const WIKI_CODE = { en: 'en', 'pt-BR': 'pt', es: 'es', zh: 'zh' };
+  const wikiUrl = (en, pt, es) => {
+    const p = lang === 'pt-BR' ? pt : lang === 'es' ? es : en;
+    return `${WIKI}/${WIKI_CODE[lang]}/${p ? `${p}/` : ''}`;
   };
 
   const formatMB = (bytes) => `${Math.round(bytes / 1e6).toLocaleString(lang)} MB`;
@@ -371,6 +652,17 @@
   /* ------------------------------------------------------------------ */
   /* Rendering                                                          */
   /* ------------------------------------------------------------------ */
+  // Chinese needs a CJK face: Noto Sans SC from Google Fonts, added once and only when the page is in zh (the pixel
+  // and Rubik fonts stay first in the stacks, home.css adds it after them, so Latin text keeps its look).
+  function loadCjkFont() {
+    if (document.getElementById('cjk-font')) return;
+    const link = document.createElement('link');
+    link.id = 'cjk-font';
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&display=swap';
+    document.head.appendChild(link);
+  }
+
   function applyRelease() {
     const v = relValues();
     $$('[data-rel]').forEach((el) => {
@@ -383,11 +675,12 @@
   }
 
   function applyStrings() {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+    if (lang === 'zh') loadCjkFont();
     document.title = t(document.body.dataset.title || 'meta.title');
     // Blocks written per language: show the current one; its sections own the plain #anchors.
     $$('[data-lang]').forEach((block) => {
-      const shown = block.getAttribute('data-lang') === lang;
+      const shown = block.getAttribute('data-lang') === blockLang();
       block.hidden = !shown;
       $$('[data-anchor]', block).forEach((sec) => {
         const anchor = sec.getAttribute('data-anchor');
@@ -404,8 +697,8 @@
       });
     });
     $$('[data-wiki]').forEach((a) => {
-      const [en, pt] = a.getAttribute('data-wiki').split('|');
-      a.href = wikiUrl(en, pt);
+      const [en, pt, es] = a.getAttribute('data-wiki').split('|');
+      a.href = wikiUrl(en, pt, es);
     });
     $$('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)));
     const dateFmt = new Intl.DateTimeFormat(lang, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' });
@@ -456,7 +749,7 @@
   }
 
   function slideHTML(s, i) {
-    const names = s.names ? `<div class="names">${s.names.map(([label, en, pt]) => `<a href="${wikiUrl(en, pt)}">${esc(label)}</a>`).join('')}</div>` : '';
+    const names = s.names ? `<div class="names">${s.names.map(([key, en, pt, es]) => `<a href="${wikiUrl(en, pt, es)}">${esc(t(`name.${key}`))}</a>`).join('')}</div>` : '';
     const cta = s.link ? `<a class="btn" href="${wikiUrl(...s.link)}">${ICON.book}<span>${esc(t(`slide.${s.key}.cta`))}</span></a>` : '';
     return `
       <article class="slide" id="slide-${i}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${SLIDES.length}">
@@ -592,8 +885,6 @@
   }
 
   /* Language --------------------------------------------------------- */
-  const isHome = Boolean($('#carousel'));
-
   function render() {
     applyStrings();
     applyRelease();
@@ -610,7 +901,7 @@
 
   function initLang() {
     // legal.html: one toggle button; the home: a PT | EN switch.
-    $('#lang-toggle')?.addEventListener('click', () => setLang(lang === 'en' ? 'pt-BR' : 'en'));
+    $('#lang-toggle')?.addEventListener('click', () => setLang(lang === 'pt-BR' ? 'en' : 'pt-BR'));
     $$('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.getAttribute('data-set-lang'))));
   }
 
