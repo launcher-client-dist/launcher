@@ -11,14 +11,14 @@
   const DOWNLOAD_URL = `https://github.com/${LAUNCHER_REPO}/releases/latest/download/ClientLauncher.exe`;
   const WIKI = 'https://wiki.opengea.tech';
 
-  // Fallback release data (launcher v0.3.12, client v0.2.10), refreshed from GitHub on load.
+  // Fallback release data (launcher v0.3.12, client v0.2.12), refreshed from GitHub on load.
   const release = {
     launcherVersion: '0.3.12',
     launcherBytes: 66417340,
     launcherSha: 'b8d059dba0d003e9bddd8af3f5d1ddd8a75a40c25ad5e3d56153aadb0f10d465',
-    clientVersion: '0.2.10',
-    clientBytes: 497876314,
-    clientInstalledBytes: 795876410
+    clientVersion: '0.2.12',
+    clientBytes: 503091464,
+    clientInstalledBytes: 803672489
   };
 
   /* ------------------------------------------------------------------ */
