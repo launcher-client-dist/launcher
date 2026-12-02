@@ -90,7 +90,7 @@ strong { color: var(--heading); font-weight: 600; }
 .stage { display: grid; }
 .stage > .slide { grid-area: 1 / 1; }
 .slide.off { visibility: hidden; }
-.slide { display: grid; grid-template-columns: 1.55fr 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow); height: 440px; }
+.slide { display: grid; grid-template-columns: 1.55fr 1fr; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-xl); overflow: hidden; box-shadow: var(--shadow); min-height: 440px; }
 .slide .pic { position: relative; overflow: hidden; background: #0c0d10; }
 .slide .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .slide .pic.contain { background: radial-gradient(80% 90% at 50% 50%, #23272d, #0c0d10); }
@@ -194,8 +194,9 @@ footer.foot { border-top: 1px solid var(--border); padding: 40px 0 30px; color: 
   .top nav { display: none; }
   .doors { grid-template-columns: repeat(2, 1fr); }
   .meet { grid-template-columns: repeat(3, 1fr); }
-  .slide { grid-template-columns: 1.2fr 1fr; }
-  .slide .txt { padding: 32px; }
+  /* stacked: side by side, the picture column gets too narrow for the bosses' row */
+  .slide { grid-template-columns: 1fr; grid-template-rows: 340px 1fr; min-height: 0; }
+  .slide .txt { padding: 32px; justify-content: flex-start; }
   .slide .txt h3 { font-size: 36px; }
 }
 @media (max-width: 760px) {
@@ -223,7 +224,7 @@ footer.foot { border-top: 1px solid var(--border); padding: 40px 0 30px; color: 
   .door:not(.play) p { font-size: 14.5px; }
   .door:not(.play) .meta { margin-top: 8px; }
   .door:not(.play) .btn { margin-top: 12px; padding: 10px; }
-  .slide { grid-template-columns: 1fr; grid-template-rows: 250px 1fr; height: auto; }
+  .slide { grid-template-rows: 250px 1fr; }
   .pending b { font-size: 16px; }
   .pending span { font-size: 14px; }
   .slide .txt { padding: 24px 22px 26px; justify-content: flex-start; }
