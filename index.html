@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Opengea — Jogue no navegador ou no Windows</title>
+  <meta name="description" content="Opengea, RPG online de mundo aberto: jogue no navegador sem instalar nada ou baixe o launcher para Windows. Wiki com monstros, itens e mapa, e comunidade no Discord." />
+  <meta name="theme-color" content="#0e1013" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Opengea" />
+  <meta property="og:title" content="Opengea — Jogue no navegador ou no Windows" />
+  <meta property="og:description" content="RPG online de mundo aberto. Jogue no navegador ou baixe o launcher para Windows 10/11." />
+  <meta property="og:image" content="https://opengea.tech/assets/img/og-image-2.jpg" />
+  <meta property="og:url" content="https://opengea.tech/" />
+  <link rel="canonical" href="https://opengea.tech/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="assets/fonts/pixelify-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/rubik-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="home.css?v=29b24993c0" />
+  <script src="app.js?v=662997b796" defer></script>
+</head>
+<body data-title="home.metaTitle">
+
+  <a href="#main" class="skip" data-i18n="skip">Pular para o conteúdo</a>
+
+  <header class="top">
+    <div class="wrap">
+      <a class="logo" href="#top" aria-label="Opengea"><img src="assets/img/logo-640.webp" alt="Opengea" width="102" height="38" /></a>
+      <nav aria-label="Principal" data-i18n-attr="aria-label:nav.label">
+        <a href="#top" data-i18n="nav.home">Início</a>
+        <a href="#news" data-i18n="nav.news">Novidades</a>
+        <a href="#world" data-i18n="nav.world">O mundo</a>
+        <a href="#how-to-play" data-i18n="nav.how">Como jogar</a>
+        <a href="https://wiki.opengea.tech/pt/" data-wiki="||" data-i18n="nav.wiki">Wiki</a>
+        <a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Idioma" data-i18n-attr="aria-label:lang.label">
+        <button type="button" data-set-lang="pt-BR" aria-pressed="true">PT</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-set-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-set-lang="zh" aria-pressed="false">中文</button>
+      </div>
+      <a class="btn go sm" href="https://play.opengea.tech">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+        <span data-i18n-html="top.play">Jogar<span class="long"> agora</span></span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Hero: the four doors -->
+    <section id="top" class="hero">
+      <div class="wrap">
+        <span class="eyebrow" data-i18n="hero.eyebrow">RPG online de mundo aberto</span>
+        <h1 class="px" data-i18n-html="hero.h1">Sua aventura começa<br />em <b>Opengea</b></h1>
+        <p class="lead" data-i18n="hero.sub">Escolha uma das quatro portas. O jeito mais rápido é jogar no navegador, sem baixar nada.</p>
+
+        <div class="doors">
+          <a class="door play" href="https://play.opengea.tech">
+            <div class="art" style="background-image:url(assets/img/home/basile.webp)"><span class="badge green" data-i18n="door.play.badge">Mais rápido</span><img src="assets/img/home/wolf.webp" alt="" width="491" height="512" /></div>
+            <div class="body">
+              <h3 class="px" data-i18n="door.play.title">Jogar no navegador</h3>
+              <p data-i18n="door.play.text">Abra, entre com a sua conta e dê o primeiro passo agora.</p>
+              <span class="meta" data-i18n="door.play.meta">play.opengea.tech · sem instalar</span>
+              <span class="btn go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span data-i18n="door.play.btn">Jogar agora</span></span>
+            </div>
+          </a>
+          <a class="door" href="https://opengea.tech/download" data-download>
+            <div class="art" style="background-image:url(assets/img/home/nordha.webp)"><span class="badge sun" data-i18n="door.dl.badge">Melhor experiência</span><img src="assets/img/home/orc-infantry.webp" alt="" width="443" height="512" /></div>
+            <div class="body">
+              <h3 class="px" data-i18n="door.dl.title">Baixar o jogo</h3>
+              <p data-i18n="door.dl.text">O jogo inteiro no Windows, sempre atualizado pelo launcher.</p>
+              <span class="meta" id="dl-meta"><span data-i18n="os.windows">Windows 10/11</span> · v<span data-rel="launcherVersion">0.3.12</span> · <span data-rel="launcherSize">66 MB</span> · SHA-256 <span data-rel="launcherShaShort">b8d0…d465</span></span>
+              <span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V4"/></svg><span data-i18n="door.dl.btn">Baixar para Windows</span></span>
+            </div>
+          </a>
+          <a class="door" href="https://wiki.opengea.tech/pt/" data-wiki="||">
+            <div class="art" style="background-image:url(assets/img/home/the-monastery.webp)"><span class="badge" data-i18n="door.wiki.badge">Em 4 idiomas</span><img src="assets/img/home/walking-boletus.webp" alt="" width="490" height="512" /></div>
+            <div class="body">
+              <h3 class="px">Wiki</h3>
+              <p data-i18n="door.wiki.text">Monstros, itens, lugares e missões, com mapa.</p>
+              <span class="meta">wiki.opengea.tech</span>
+              <span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 5v16M8 7h7"/></svg><span data-i18n="door.wiki.btn">Abrir a Wiki</span></span>
+            </div>
+          </a>
+          <a class="door" href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">
+            <div class="art" style="background-image:url(assets/img/home/merchant-square.webp)"><span class="badge" data-i18n="door.dc.badge">Comunidade</span><img src="assets/img/home/goblin.webp" alt="" width="512" height="462" /></div>
+            <div class="body">
+              <h3 class="px">Discord</h3>
+              <p data-i18n="door.dc.text">Ache um grupo, tire dúvidas e fale com a equipe.</p>
+              <span class="meta" data-i18n="door.dc.meta">Servidor da comunidade</span>
+              <span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i18n="door.dc.btn">Entrar no Discord</span></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- News carousel: the slides are the SLIDES list in app.js -->
+    <section id="news" class="sec news">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="eyebrow" data-i18n="news.eyebrow">Novidades</span><h2 class="px" data-i18n="news.title">O que tem de novo em Opengea</h2></div>
+        </div>
+        <div id="carousel" class="carousel" role="region" aria-roledescription="carrossel" aria-label="Novidades" data-i18n-attr="aria-label:news.eyebrow;aria-roledescription:carousel.role">
+          <div class="stage" id="carousel-stage" aria-live="polite"></div>
+          <div class="ctrl">
+            <div class="dots" id="carousel-dots"></div>
+            <div class="arrows">
+              <button type="button" id="carousel-prev" aria-label="Anterior" data-i18n-attr="aria-label:carousel.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <button type="button" id="carousel-next" aria-label="Próximo" data-i18n-attr="aria-label:carousel.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <div class="thumbs" id="carousel-thumbs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The world: monsters and places, each linking its wiki page -->
+    <section id="world" class="sec">
+      <div class="wrap">
+        <div class="head">
+          <div><span class="eyebrow" data-i18n="world.eyebrow">O mundo</span><h2 class="px" data-i18n="world.title">Quem você vai encontrar</h2><p data-i18n="world.text">Das estradas perto da cidade até as cavernas mais fundas.</p></div>
+          <a class="btn" href="https://wiki.opengea.tech/pt/monstros/" data-wiki="monsters|monstros|monstruos"><span data-i18n="world.all">Ver todos na Wiki</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="meet">
+          <a href="https://wiki.opengea.tech/pt/monstros/lobo/" data-wiki="monsters/wolf|monstros/lobo|monstruos/lobo"><img src="assets/img/home/wolf.webp" alt="" width="491" height="512" loading="lazy" /><span data-i18n="name.wolf">Wolf</span></a>
+          <a href="https://wiki.opengea.tech/pt/monstros/goblin/" data-wiki="monsters/goblin|monstros/goblin|monstruos/goblin"><img src="assets/img/home/goblin.webp" alt="" width="512" height="462" loading="lazy" /><span data-i18n="name.goblin">Goblin</span></a>
+          <a href="https://wiki.opengea.tech/pt/monstros/esqueleto/" data-wiki="monsters/skeleton|monstros/esqueleto|monstruos/esqueleto"><img src="assets/img/home/skeleton.webp" alt="" width="295" height="512" loading="lazy" /><span data-i18n="name.skeleton">Skeleton</span></a>
+          <a href="https://wiki.opengea.tech/pt/monstros/infantaria-orc/" data-wiki="monsters/orc-infantry|monstros/infantaria-orc|monstruos/infanteria-orco"><img src="assets/img/home/orc-infantry.webp" alt="" width="443" height="512" loading="lazy" /><span data-i18n="name.orc-infantry">Orc Infantry</span></a>
+          <a href="https://wiki.opengea.tech/pt/monstros/troll-da-caverna/" data-wiki="monsters/cave-troll|monstros/troll-da-caverna|monstruos/trol-de-cueva"><img src="assets/img/home/cave-troll.webp" alt="" width="473" height="512" loading="lazy" /><span data-i18n="name.cave-troll">Cave Troll</span></a>
+          <a href="https://wiki.opengea.tech/pt/monstros/minotauro/" data-wiki="monsters/minotaur|monstros/minotauro|monstruos/minotauro"><img src="assets/img/home/minotaur.webp" alt="" width="471" height="512" loading="lazy" /><span data-i18n="name.minotaur">Minotaur</span></a>
+        </div>
+        <div class="places">
+          <a href="https://wiki.opengea.tech/pt/lugares/vecan/" data-wiki="places/vecan|lugares/vecan|lugares/vecan" style="background-image:url(assets/img/home/vecan.webp)"><span class="px" data-i18n="name.vecan">Vecan</span></a>
+          <a href="https://wiki.opengea.tech/pt/lugares/dorosam-o-pantano/" data-wiki="places/dorosam-the-swamp|lugares/dorosam-o-pantano|lugares/dorosam-el-pantano" style="background-image:url(assets/img/home/dorosam-the-swamp.webp)"><span class="px" data-i18n="name.dorosam">Dorosam</span></a>
+          <a href="https://wiki.opengea.tech/pt/lugares/porto-de-nordha-oriental/" data-wiki="places/east-nordha-port|lugares/porto-de-nordha-oriental|lugares/puerto-de-nordha-este" style="background-image:url(assets/img/home/east-nordha-port.webp)"><span class="px" data-i18n="name.nordha">Nordha</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to play (other pages link /#how-to-play) -->
+    <section id="how-to-play" class="sec how">
+      <div class="wrap">
+        <div class="head center">
+          <div><span class="eyebrow" data-i18n="how.eyebrow">Como jogar</span><h2 class="px" data-i18n="how.title">Entre em Opengea em 3 passos</h2><p data-i18n="how.lead">No navegador é só abrir play.opengea.tech. No Windows, o launcher instala, atualiza e verifica o jogo para você.</p></div>
+        </div>
+        <ol class="steps">
+          <li><span class="num px">1</span><h3 data-i18n="how.1.title">Baixe o launcher</h3><p data-i18n-html="how.1.text">Baixe o <code>ClientLauncher.exe</code> (<span data-rel="launcherSize">66 MB</span>, Windows x64) das versões oficiais no GitHub. Não precisa instalar .NET.</p></li>
+          <li><span class="num px">2</span><h3 data-i18n="how.2.title">Abra e instale</h3><p data-i18n-html="how.2.text">Ele se instala para o seu usuário (sem administrador), baixa o cliente v<span data-rel="clientVersion">0.2.12</span> (<span data-rel="clientSize">503 MB</span>) e confere o SHA-256.</p></li>
+          <li><span class="num px">3</span><h3 data-i18n="how.3.title">Crie sua conta e jogue</h3><p data-i18n="how.3.text">Crie sua conta direto no cliente do jogo, entre e jogue. O launcher mantém o cliente atualizado e pode verificar ou reparar seus arquivos a qualquer momento.</p></li>
+        </ol>
+        <div class="cta-row">
+          <a class="btn go" href="https://opengea.tech/download" data-download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V4"/></svg><span data-i18n="cta.drawer">Baixar o launcher</span></a>
+          <a class="btn" href="https://play.opengea.tech"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span data-i18n="door.play.title">Jogar no navegador</span></a>
+        </div>
+
+        <div id="windows-blocked" class="blocked">
+          <h3 data-i18n="blocked.title">O Windows bloqueou o launcher?</h3>
+          <p data-i18n-html="blocked.text">Em alguns PCs com Windows 11, o <strong>Controle Inteligente de Aplicativos</strong> avisa que bloqueou um aplicativo que pode não ser seguro. Ele bloqueia programas cujo editor não consegue verificar, e o nosso launcher ainda não é assinado. A mensagem não quer dizer que foi encontrado um vírus, e essa janela não tem a opção "Executar assim mesmo". Estamos trabalhando nisso.</p>
+          <ul>
+            <li data-i18n-html="blocked.smartscreen">Se a mensagem for "O Windows protegeu o computador", é o SmartScreen: clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</li>
+            <li data-i18n="blocked.source">Baixe o launcher só em opengea.tech, nunca de outros sites ou de arquivos enviados no chat.</li>
+            <li data-i18n="blocked.otherpc">Se você tem outro PC com Windows sem esse controle, dá para jogar nele.</li>
+            <li data-i18n-html="blocked.help">Dúvidas? Fale com a gente no <a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a>.</li>
+          </ul>
+          <p class="last" data-i18n="blocked.nonprofit">O Opengea é gratuito e sem fins lucrativos: não vendemos nada e não aceitamos doações.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requirements -->
+    <section id="requirements" class="sec">
+      <div class="wrap">
+        <div class="head center">
+          <div><span class="eyebrow" data-i18n="req.eyebrow">O que você precisa</span><h2 class="px" data-i18n="req.title">Requisitos do sistema</h2><p data-i18n="req.lead">O launcher e o cliente do jogo rodam no Windows. Para jogar no navegador, não precisa instalar nada.</p></div>
+        </div>
+        <div class="reqs">
+          <div class="req">
+            <header><h3 class="px" data-i18n="req.launcher">Launcher</h3><span class="ver">v<span data-rel="launcherVersion">0.3.12</span></span></header>
+            <dl>
+              <div><dt data-i18n="req.os">Sistema</dt><dd data-i18n="req.osValue">Windows 10 / 11 (64 bits)</dd></div>
+              <div><dt data-i18n="req.download">Download</dt><dd><span data-rel="launcherSize">66 MB</span> · ClientLauncher.exe</dd></div>
+              <div><dt data-i18n="req.runtime">Runtime</dt><dd data-i18n="req.runtimeValue">Autocontido, sem instalar .NET</dd></div>
+              <div><dt data-i18n="req.perm">Permissões</dt><dd data-i18n="req.permValue">Instala por usuário, sem administrador</dd></div>
+              <div><dt>SHA-256</dt><dd class="sha"><code id="launcher-sha" title="b8d059dba0d003e9bddd8af3f5d1ddd8a75a40c25ad5e3d56153aadb0f10d465">b8d059dba0d003e9bddd8af3f5d1ddd8a75a40c25ad5e3d56153aadb0f10d465</code><button type="button" id="copy-sha" data-i18n="req.copy">Copiar</button></dd></div>
+            </dl>
+          </div>
+          <div class="req">
+            <header><h3 class="px" data-i18n="req.client">Cliente do jogo</h3><span class="ver">v<span data-rel="clientVersion">0.2.12</span></span></header>
+            <dl>
+              <div><dt data-i18n="req.os">Sistema</dt><dd data-i18n="req.osValue">Windows 10 / 11 (64 bits)</dd></div>
+              <div><dt data-i18n="req.download">Download</dt><dd data-rel="clientSize">503 MB</dd></div>
+              <div><dt data-i18n="req.installed">Tamanho instalado</dt><dd data-rel="clientInstalled">796 MB</dd></div>
+              <div><dt data-i18n="req.free">Espaço livre para instalar</dt><dd data-i18n="req.freeValue">≈ 1,3 GB (durante a instalação)</dd></div>
+              <div><dt data-i18n="req.updates">Atualizações</dt><dd data-i18n="req.updatesValue">Automáticas, pelo launcher</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="cols">
+        <div class="about">
+          <img src="assets/img/logo-640.webp" alt="Opengea" width="102" height="38" loading="lazy" />
+          <p data-i18n="footer.about">Um cliente e servidor de jogo feitos pela comunidade, com um launcher próprio que instala, atualiza e verifica o jogo.</p>
+        </div>
+        <div class="links">
+          <div>
+            <h4 data-i18n="footer.game">Jogo</h4>
+            <ul>
+              <li><a href="https://play.opengea.tech" data-i18n="door.play.title">Jogar no navegador</a></li>
+              <li><a href="https://opengea.tech/download" data-download data-i18n="cta.drawer">Baixar o launcher</a></li>
+              <li><a href="https://wiki.opengea.tech/pt/" data-wiki="||">Wiki</a></li>
+              <li><a href="/pt/apogea/" data-i18n="footer.guides" data-i18n-attr="href:footer.guidesHref">Guias de Apogea</a></li>
+              <li><a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 data-i18n="footer.releases">Versões</h4>
+            <ul>
+              <li><a href="https://github.com/launcher-client-dist/launcher/releases/latest" target="_blank" rel="noopener" data-i18n="community.launcher">Launcher mais recente</a></li>
+              <li><a href="#how-to-play" data-i18n="nav.how">Como jogar</a></li>
+              <li><a href="#requirements" data-i18n="nav.req">Requisitos</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 data-i18n="footer.legal">Legal</h4>
+            <ul>
+              <li><a href="legal.html#notice" data-i18n="legal.notice">Aviso legal</a></li>
+              <li><a href="legal.html#rules" data-i18n="legal.rules">Regras</a></li>
+              <li><a href="legal.html#terms" data-i18n="legal.terms">Termos de uso</a></li>
+              <li><a href="legal.html#privacy" data-i18n="legal.privacy">Privacidade</a></li>
+            </ul>
+            <p class="note" data-i18n="footer.legalNote">Sem fins lucrativos · 100% gratuito · sem doações</p>
+          </div>
+        </div>
+      </div>
+      <div class="bottom">
+        <span>© 2026 Opengea</span>
+        <span data-i18n="footer.disclaimer">Opengea é um projeto da comunidade sem fins lucrativos: 100% gratuito, sem doações. É um projeto não oficial, feito por fãs, sem afiliação ou endosso de nenhum estúdio ou distribuidora de jogos.</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"><span id="toast-text"></span></div>
+
+</body>
+</html>

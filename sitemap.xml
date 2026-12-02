@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://opengea.tech/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://opengea.tech/legal.html</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-release-date/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-release-date/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-lancamento/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-playtest/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-playtest/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-playtest/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-steam/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-download/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-download/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-download/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-game/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-game/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-jogo/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-classes/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-classes/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-classes/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-discord/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-discord/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-discord/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-wiki/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-wiki/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-wiki/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/apogea-private-server/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-private-server/" />
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-servidor/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea-lancamento/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-lancamento/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-release-date/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea-playtest/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-playtest/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-playtest/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea-download/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-download/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-download/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea-jogo/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-jogo/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-game/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea-classes/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-classes/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-classes/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea-discord/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-discord/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-discord/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea-wiki/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-wiki/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-wiki/" />
+  </url>
+  <url>
+    <loc>https://opengea.tech/pt/apogea-servidor/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://opengea.tech/pt/apogea-servidor/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://opengea.tech/apogea-private-server/" />
+  </url>
+</urlset>
