@@ -29,12 +29,8 @@
   const SLIDES = [
     {
       key: 'bosses',
-      lineup: [
-        { img: 'the-blackhat', style: 'left:3%;height:74%' },
-        { img: 'queen-zoe', style: 'left:25%;height:86%' },
-        { img: 'the-broodmother', style: 'left:47%;height:46%;bottom:7%' },
-        { img: 'the-gardener', style: 'right:4%;height:80%' }
-      ],
+      img: 'boss-fight',
+      pos: '50% 58%',
       names: [
         ['The Blackhat', 'monsters/the-blackhat', 'monstros/o-chapeu-negro'],
         ['Queen Zoe', 'monsters/queen-zoe', 'monstros/rainha-zoe'],
