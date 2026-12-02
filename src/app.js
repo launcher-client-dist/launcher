@@ -8,7 +8,7 @@
 
   const LAUNCHER_REPO = 'launcher-client-dist/launcher';
   const CLIENT_REPO = 'launcher-client-dist/dist';
-  const DOWNLOAD_URL = `https://github.com/${LAUNCHER_REPO}/releases/latest/download/ClientLauncher.exe`;
+  const DOWNLOAD_URL = 'https://opengea.tech/download';
   const WIKI = 'https://wiki.opengea.tech';
 
   // Fallback release data (launcher v0.3.12, client v0.2.12), refreshed from GitHub on load.

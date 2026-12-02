@@ -3,7 +3,7 @@
 // domain root). No app.js here: the pages are plain static text.
 
 export const SITE = 'https://opengea.tech';
-export const DOWNLOAD_URL = 'https://github.com/launcher-client-dist/launcher/releases/latest/download/ClientLauncher.exe';
+export const DOWNLOAD_URL = 'https://opengea.tech/download';
 export const WIKI_URL = { en: 'https://wiki.opengea.tech/en/', 'pt-BR': 'https://wiki.opengea.tech/pt/', pt: 'https://wiki.opengea.tech/pt/' };
 export const DISCORD_URL = 'https://discord.gg/a8VQhTh5tE';
 
