@@ -8,14 +8,14 @@
   const CLIENT_REPO = 'launcher-client-dist/dist';
   const DOWNLOAD_URL = `https://github.com/${LAUNCHER_REPO}/releases/latest/download/ClientLauncher.exe`;
 
-  // Fallback release data (launcher v0.3.12, client v0.2.10), refreshed from GitHub on load.
+  // Fallback release data (launcher v0.3.12, client v0.2.12), refreshed from GitHub on load.
   const release = {
     launcherVersion: '0.3.12',
     launcherBytes: 66417340,
     launcherSha: 'b8d059dba0d003e9bddd8af3f5d1ddd8a75a40c25ad5e3d56153aadb0f10d465',
-    clientVersion: '0.2.10',
-    clientBytes: 497876314,
-    clientInstalledBytes: 795876410
+    clientVersion: '0.2.12',
+    clientBytes: 503091464,
+    clientInstalledBytes: 803672489
   };
 
   /* ------------------------------------------------------------------ */
@@ -73,10 +73,10 @@
       'hero.badge2': '100% FREE',
       'hero.title': 'YOUR ADVENTURE AWAITS IN OPENGEA.',
       'hero.lead': 'Download the <span data-rel="launcherSize"></span> Opengea launcher: it installs the Opengea client, keeps it on the latest build and verifies your files. No .NET install, no admin rights.',
-      'patch.title': 'Latest in v0.2.10',
+      'patch.title': 'Latest in v0.2.12',
       'patch.all': 'All notes in the launcher →',
-      'patch.1': 'Analyzers: a new top-bar button opens Damage, Loot and Hunt panels with damage per second, gold per hour and XP per hour',
-      'patch.2': 'Forge window: right-click an anvil, pick your pieces, see the bars and your chances, and forge in one click',
+      'patch.1': 'A small “Unstable connection” notice at the top of the screen while your connection hiccups; it takes no clicks and goes away by itself',
+      'patch.2': 'Bags open in the right column again, under your Inventory',
       'tag.new': 'NEW',
       'tag.improved': 'IMPROVED',
       'tag.fixed': 'FIXED',
@@ -284,10 +284,10 @@
       'hero.badge2': '100% GRATUITO',
       'hero.title': 'SUA AVENTURA TE ESPERA EM OPENGEA.',
       'hero.lead': 'Baixe o launcher do Opengea (<span data-rel="launcherSize"></span>): ele instala o cliente Opengea, mantém tudo na versão mais recente e verifica seus arquivos. Sem instalar .NET, sem precisar de administrador.',
-      'patch.title': 'Novidades da v0.2.10',
+      'patch.title': 'Novidades da v0.2.12',
       'patch.all': 'Notas completas no launcher →',
-      'patch.1': 'O Opengea agora está em espanhol: escolha Español no launcher, em Configurações > Jogo > Idioma do jogo',
-      'patch.2': 'O launcher agora também fala espanhol',
+      'patch.1': 'Um pequeno aviso “Conexão instável” no topo da tela enquanto a sua conexão oscila; ele não recebe cliques e some sozinho',
+      'patch.2': 'As bolsas voltam a abrir na coluna da direita, embaixo do Inventário',
       'tag.new': 'NOVO',
       'tag.improved': 'MELHORIA',
       'tag.fixed': 'CORREÇÃO',
