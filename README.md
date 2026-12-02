@@ -1,12 +1,14 @@
 # opengea-site
 
-The Opengea website: the "Vanguard" landing page (launcher-first hero, news, media, how to play, requirements),
-published on GitHub Pages. Static HTML + Tailwind CSS, no framework, no cookies, no tracking.
+The Opengea website: the home page (four doors: browser, download, wiki, Discord; the news carousel; the world grid;
+how to play; requirements) and the legal and guide pages, published on GitHub Pages. Static HTML and CSS, no
+framework, no cookies, no tracking.
 
 ```
-src/index.html       the page (English text; pt-BR comes from app.js)
-src/app.js           strings (en, pt-BR), launcher preview tabs, lightbox, menu, live release numbers
-src/styles.css       Tailwind input + fonts and motion
+src/index.html       the home page (pt-BR text; English comes from app.js)
+src/home.css         the home page's styles (its own fonts and colors)
+src/app.js           strings (en, pt-BR), the carousel's SLIDES list, language switch, menu, live release numbers
+src/styles.css       Tailwind input for legal.html, 404.html and the guide pages
 src/assets/          self-hosted fonts (OFL), images (webp), favicon
 tailwind.config.cjs  design tokens (colors, fonts, shadows)
 scripts/build.mjs    builds dist/ (copies src/, compiles the CSS)
@@ -25,9 +27,10 @@ npm run serve          # build, then http://localhost:8080
 * **Release numbers** (launcher version, size and SHA-256; client version and download size) are read on load from the
   GitHub API (`launcher-client-dist/launcher`, `launcher-client-dist/dist`); the values in `app.js` (`release`) and in
   the HTML are the fallback. Update them with each release so the page is right even without the API.
-* **"Latest in vX" and the news cards** are written by hand in `index.html` and `app.js` (both languages).
-* **Images**: the artwork comes from the launcher's `content/` folder; game screenshots (Community, Lab of innovation)
-  are converted with `python scripts/add_screenshot.py <image> <name>` and listed in `MEDIA` in `app.js`.
+* **The news carousel** is the `SLIDES` list in `app.js`, one entry per slide, with its strings in both languages
+  (`slide.<key>.*`). A slide still waiting for its game picture is `pending: true` and shows a marked grey panel.
+* **Images**: game screenshots for the slides are webp files in `src/assets/img/home/` (at most 1600 px wide); the
+  monster and place pictures are the wiki's renders.
 
 ## Deploy
 
