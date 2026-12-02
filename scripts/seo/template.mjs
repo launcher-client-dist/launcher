@@ -124,7 +124,7 @@ export function render(page, bySlug, versions) {
   <meta property="og:site_name" content="Opengea" />
   <meta property="og:title" content="${esc(page.title)}" />
   <meta property="og:description" content="${esc(page.description)}" />
-  <meta property="og:image" content="${SITE}/assets/img/og-image.jpg" />
+  <meta property="og:image" content="${SITE}/assets/img/og-image-2.jpg" />
   <meta property="og:url" content="${url(page.slug)}" />
   <meta property="og:locale" content="${page.lang === 'en' ? 'en_US' : 'pt_BR'}" />
   <meta name="twitter:card" content="summary_large_image" />
