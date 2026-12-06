@@ -9,13 +9,21 @@
   const LAUNCHER_REPO = 'launcher-client-dist/launcher';
   const CLIENT_REPO = 'launcher-client-dist/dist';
   const DOWNLOAD_URL = 'https://opengea.tech/download';
+  // The Linux launcher: an asset of the same launcher release (the entry-point rule allows only the latest release's files).
+  const LINUX_ASSET = 'opengea-launcher-linux-x64.tar.gz';
+  const LINUX_URL = `https://github.com/${LAUNCHER_REPO}/releases/latest/download/${LINUX_ASSET}`;
   const WIKI = 'https://wiki.opengea.tech';
 
   // Fallback release data (launcher v0.3.12, client v0.2.12), refreshed from GitHub on load.
+  // linuxPublished: the Linux box, its requirements row and the Linux download card show only when the latest launcher
+  // release carries LINUX_ASSET (the GitHub API says so on load); set it true here once a release has it, so they also
+  // show when the API is unreachable.
   const release = {
     launcherVersion: '0.3.12',
     launcherBytes: 66417340,
     launcherSha: 'b8d059dba0d003e9bddd8af3f5d1ddd8a75a40c25ad5e3d56153aadb0f10d465',
+    linuxPublished: false,
+    linuxBytes: 38500000,
     clientVersion: '0.2.12',
     clientBytes: 503091464,
     clientInstalledBytes: 803672489
@@ -145,6 +153,12 @@
       'blocked.otherpc': 'If you have another Windows PC without Smart App Control, you can play there.',
       'blocked.help': 'Questions? Ask us on <a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a>.',
       'blocked.nonprofit': 'Opengea is free and non-profit: we sell nothing and take no donations.',
+      'linux.title': 'On Linux or Steam Deck?',
+      'linux.text': 'The launcher also comes as a native Linux app (x86_64). It installs, updates and verifies the game just like on Windows, and PLAY starts the game through <strong>umu-launcher</strong>, Steam\'s <strong>Proton</strong> or <strong>Wine</strong>: have one of them installed.',
+      'linux.step1': 'Extract the archive into any folder and open <code>opengea-launcher</code>. The first time, it adds itself to your applications menu.',
+      'linux.step2': 'Steam / Steam Deck: <strong>Add a Non-Steam Game</strong> and pick <code>opengea-launcher</code>. To go straight into the game, put <code>--play</code> in its launch options. Don\'t set Proton for it: the launcher picks it on its own.',
+      'linux.btn': 'Download for Linux',
+      'linux.door': 'The full game on Linux and Steam Deck, always kept up to date by the launcher.',
       'req.eyebrow': 'What you need',
       'req.title': 'System requirements',
       'req.lead': 'The launcher and the game client run on Windows. To play in the browser, you install nothing.',
@@ -283,6 +297,12 @@
       'blocked.otherpc': 'Se você tem outro PC com Windows sem esse controle, dá para jogar nele.',
       'blocked.help': 'Dúvidas? Fale com a gente no <a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a>.',
       'blocked.nonprofit': 'O Opengea é gratuito e sem fins lucrativos: não vendemos nada e não aceitamos doações.',
+      'linux.title': 'No Linux ou Steam Deck?',
+      'linux.text': 'O launcher também tem uma versão nativa para Linux (x86_64). Ele instala, atualiza e verifica o jogo como no Windows, e no JOGAR abre o jogo pelo <strong>umu-launcher</strong>, pelo <strong>Proton</strong> do Steam ou pelo <strong>Wine</strong>: tenha um deles instalado.',
+      'linux.step1': 'Extraia o arquivo em qualquer pasta e abra o <code>opengea-launcher</code>. Na primeira vez ele se adiciona ao menu de aplicativos.',
+      'linux.step2': 'Steam / Steam Deck: <strong>Adicionar jogo não-Steam</strong> e escolha o <code>opengea-launcher</code>. Para ir direto ao jogo, use <code>--play</code> nas opções de inicialização. Não escolha o Proton para ele: o launcher escolhe sozinho.',
+      'linux.btn': 'Baixar para Linux',
+      'linux.door': 'O jogo inteiro no Linux e no Steam Deck, sempre atualizado pelo launcher.',
       'req.eyebrow': 'O que você precisa',
       'req.title': 'Requisitos do sistema',
       'req.lead': 'O launcher e o cliente do jogo rodam no Windows. Para jogar no navegador, não precisa instalar nada.',
@@ -421,6 +441,12 @@
       'blocked.otherpc': 'Si tienes otro PC con Windows sin ese control, puedes jugar en él.',
       'blocked.help': '¿Dudas? Habla con nosotros en el <a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a>.',
       'blocked.nonprofit': 'Opengea es gratuito y sin ánimo de lucro: no vendemos nada y no aceptamos donaciones.',
+      'linux.title': '¿En Linux o Steam Deck?',
+      'linux.text': 'El launcher también tiene una versión nativa para Linux (x86_64). Instala, actualiza y verifica el juego igual que en Windows, y JUGAR abre el juego con <strong>umu-launcher</strong>, el <strong>Proton</strong> de Steam o <strong>Wine</strong>: ten uno de ellos instalado.',
+      'linux.step1': 'Extrae el archivo en cualquier carpeta y abre <code>opengea-launcher</code>. La primera vez se añade al menú de aplicaciones.',
+      'linux.step2': 'Steam / Steam Deck: <strong>Añadir un juego que no es de Steam</strong> y elige <code>opengea-launcher</code>. Para ir directo al juego, pon <code>--play</code> en sus opciones de lanzamiento. No le asignes Proton: el launcher lo elige solo.',
+      'linux.btn': 'Descargar para Linux',
+      'linux.door': 'El juego completo en Linux y Steam Deck, siempre actualizado por el launcher.',
       'req.eyebrow': 'Lo que necesitas',
       'req.title': 'Requisitos del sistema',
       'req.lead': 'El launcher y el cliente del juego funcionan en Windows. Para jugar en el navegador, no hace falta instalar nada.',
@@ -547,6 +573,12 @@
       'blocked.otherpc': '如果你有另一台没有智能应用控制的 Windows 电脑，可以在那台电脑上玩。',
       'blocked.help': '有疑问？欢迎到 <a href="https://discord.gg/a8VQhTh5tE" target="_blank" rel="noopener">Discord</a> 找我们。',
       'blocked.nonprofit': 'Opengea 完全免费且非营利：我们不卖任何东西，也不接受捐赠。',
+      'linux.title': '使用 Linux 或 Steam Deck？',
+      'linux.text': '启动器也有原生 Linux 版本（x86_64）。它会像在 Windows 上一样安装、更新并校验游戏，点击“开始游戏”时通过 <strong>umu-launcher</strong>、Steam 的 <strong>Proton</strong> 或 <strong>Wine</strong> 运行游戏：请先安装其中之一。',
+      'linux.step1': '将压缩包解压到任意文件夹，然后打开 <code>opengea-launcher</code>。首次运行时它会把自己添加到应用程序菜单。',
+      'linux.step2': 'Steam / Steam Deck：选择<strong>添加非 Steam 游戏</strong>，然后选中 <code>opengea-launcher</code>。若想直接进入游戏，在启动选项中填写 <code>--play</code>。不要为它设置 Proton：启动器会自行选择。',
+      'linux.btn': '下载 Linux 版',
+      'linux.door': '在 Linux 和 Steam Deck 上畅玩完整游戏，启动器会保持其最新。',
       'req.eyebrow': '你需要什么',
       'req.title': '系统要求',
       'req.lead': '启动器和游戏客户端运行于 Windows。在浏览器中游玩则无需安装任何东西。',
@@ -644,6 +676,7 @@
     launcherVersion: release.launcherVersion,
     launcherSize: formatMB(release.launcherBytes),
     launcherShaShort: `${release.launcherSha.slice(0, 4)}…${release.launcherSha.slice(-4)}`,
+    linuxSize: formatMB(release.linuxBytes),
     clientVersion: release.clientVersion,
     clientSize: formatMB(release.clientBytes),
     clientInstalled: formatMB(release.clientInstalledBytes)
@@ -672,6 +705,9 @@
     const sha = $('#launcher-sha');
     if (sha) { sha.textContent = release.launcherSha; sha.title = release.launcherSha; }
     $$('[data-download]').forEach((a) => { a.href = DOWNLOAD_URL; });
+    $$('[data-linux]').forEach((a) => { a.href = LINUX_URL; });
+    $$('[data-linux-only]').forEach((el) => { el.hidden = !release.linuxPublished; });
+    markOS();
   }
 
   function applyStrings() {
@@ -709,15 +745,39 @@
     const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
     const ua = navigator.userAgent || '';
     if (/win/i.test(platform) || /windows/i.test(ua)) return 'windows';
+    // A Linux desktop or a Steam Deck (x86_64); Android and ChromeOS also say "Linux", and get the browser instead.
+    if (!/android|cros/i.test(platform + ' ' + ua) && /linux/i.test(platform + ' ' + ua) && !/aarch64|arm/i.test(platform + ' ' + ua)) return 'linux';
     if (/mac|iphone|ipad|ipod|android|linux|cros/i.test(platform + ' ' + ua)) return 'other';
     return 'windows'; // unknown: offer the normal download
   }
 
-  // Off Windows, the download door says so and points to the browser (the file still downloads if clicked).
+  // On Linux, once the Linux launcher is published, the download door gives the Linux package. Elsewhere off Windows,
+  // the door says the game is for Windows and points to the browser (the file still downloads if clicked).
   function markOS() {
     const meta = $('#dl-meta');
-    if (!meta) return;
-    const other = detectOS() === 'other';
+    const door = $('#dl-door');
+    if (!meta || !door) return;
+    const os = detectOS();
+    const linux = os === 'linux' && release.linuxPublished;
+    door.href = linux ? LINUX_URL : DOWNLOAD_URL;
+    door.classList.toggle('linux', linux);
+    const btn = $('#dl-btn');
+    if (btn) btn.textContent = t(linux ? 'linux.btn' : 'door.dl.btn');
+    const text = $('#dl-text');
+    if (text) text.textContent = t(linux ? 'linux.door' : 'door.dl.text');
+    let linuxMeta = $('#dl-meta-linux');
+    if (linux && !linuxMeta) {
+      linuxMeta = document.createElement('span');
+      linuxMeta.id = 'dl-meta-linux';
+      linuxMeta.className = 'meta';
+      meta.after(linuxMeta);
+    }
+    meta.hidden = linux;
+    if (linuxMeta) {
+      linuxMeta.hidden = !linux;
+      linuxMeta.textContent = `Linux x86_64 · v${release.launcherVersion} · ${formatMB(release.linuxBytes)}`;
+    }
+    const other = os === 'other' || (os === 'linux' && !linux);
     meta.classList.toggle('warn', other);
     let note = $('#dl-os-note');
     if (other && !note) {
@@ -890,7 +950,6 @@
     applyRelease();
     if (!isHome) return;
     renderCarousel();
-    markOS();
   }
 
   function setLang(next) {
@@ -922,6 +981,9 @@
         release.launcherBytes = exe.size;
         if (typeof exe.digest === 'string' && exe.digest.startsWith('sha256:')) release.launcherSha = exe.digest.slice(7);
       }
+      const linux = (r.assets || []).find((a) => a.name === LINUX_ASSET);
+      release.linuxPublished = Boolean(linux);
+      if (linux) release.linuxBytes = linux.size;
     }
     if (client.status === 'fulfilled') {
       const r = client.value;

@@ -68,13 +68,13 @@
               <span class="btn go"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span data-i18n="door.play.btn">Jogar agora</span></span>
             </div>
           </a>
-          <a class="door" href="https://opengea.tech/download" data-download>
+          <a class="door" id="dl-door" href="https://opengea.tech/download" data-download>
             <div class="art" style="background-image:url(assets/img/home/nordha.webp)"><span class="badge sun" data-i18n="door.dl.badge">Melhor experiência</span><img src="assets/img/home/orc-infantry.webp" alt="" width="443" height="512" /></div>
             <div class="body">
               <h3 class="px" data-i18n="door.dl.title">Baixar o jogo</h3>
-              <p data-i18n="door.dl.text">O jogo inteiro no Windows, sempre atualizado pelo launcher.</p>
+              <p id="dl-text" data-i18n="door.dl.text">O jogo inteiro no Windows, sempre atualizado pelo launcher.</p>
               <span class="meta" id="dl-meta"><span data-i18n="os.windows">Windows 10/11</span> · v<span data-rel="launcherVersion">0.3.12</span> · <span data-rel="launcherSize">66 MB</span> · SHA-256 <span data-rel="launcherShaShort">b8d0…d465</span></span>
-              <span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V4"/></svg><span data-i18n="door.dl.btn">Baixar para Windows</span></span>
+              <span class="btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V4"/></svg><span id="dl-btn" data-i18n="door.dl.btn">Baixar para Windows</span></span>
             </div>
           </a>
           <a class="door" href="https://wiki.opengea.tech/pt/" data-wiki="||">
@@ -158,6 +158,17 @@
           <a class="btn" href="https://play.opengea.tech"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><span data-i18n="door.play.title">Jogar no navegador</span></a>
         </div>
 
+        <!-- Shown once the latest launcher release carries the Linux package (app.js: release.linuxPublished). -->
+        <div id="linux" class="blocked linux-box" data-linux-only hidden>
+          <h3 data-i18n="linux.title">No Linux ou Steam Deck?</h3>
+          <p data-i18n-html="linux.text">O launcher também tem uma versão nativa para Linux (x86_64). Ele instala, atualiza e verifica o jogo como no Windows, e no JOGAR abre o jogo pelo <strong>umu-launcher</strong>, pelo <strong>Proton</strong> do Steam ou pelo <strong>Wine</strong>: tenha um deles instalado.</p>
+          <ul>
+            <li data-i18n-html="linux.step1">Extraia o arquivo em qualquer pasta e abra o <code>opengea-launcher</code>. Na primeira vez ele se adiciona ao menu de aplicativos.</li>
+            <li data-i18n-html="linux.step2">Steam / Steam Deck: <strong>Adicionar jogo não-Steam</strong> e escolha o <code>opengea-launcher</code>. Para ir direto ao jogo, use <code>--play</code> nas opções de inicialização. Não escolha o Proton para ele: o launcher escolhe sozinho.</li>
+          </ul>
+          <a class="btn go" href="https://github.com/launcher-client-dist/launcher/releases/latest/download/opengea-launcher-linux-x64.tar.gz" data-linux><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V4"/></svg><span data-i18n="linux.btn">Baixar para Linux</span><span class="size">· <span data-rel="linuxSize">39 MB</span></span></a>
+        </div>
+
         <div id="windows-blocked" class="blocked">
           <h3 data-i18n="blocked.title">O Windows bloqueou o launcher?</h3>
           <p data-i18n-html="blocked.text">Em alguns PCs com Windows 11, o <strong>Controle Inteligente de Aplicativos</strong> avisa que bloqueou um aplicativo que pode não ser seguro. Ele bloqueia programas cujo editor não consegue verificar, e o nosso launcher ainda não é assinado. A mensagem não quer dizer que foi encontrado um vírus, e essa janela não tem a opção "Executar assim mesmo". Estamos trabalhando nisso.</p>
@@ -184,6 +195,7 @@
             <dl>
               <div><dt data-i18n="req.os">Sistema</dt><dd data-i18n="req.osValue">Windows 10 / 11 (64 bits)</dd></div>
               <div><dt data-i18n="req.download">Download</dt><dd><span data-rel="launcherSize">66 MB</span> · ClientLauncher.exe</dd></div>
+              <div data-linux-only hidden><dt>Linux</dt><dd><a href="#linux"><span data-rel="linuxSize">39 MB</span> · opengea-launcher</a></dd></div>
               <div><dt data-i18n="req.runtime">Runtime</dt><dd data-i18n="req.runtimeValue">Autocontido, sem instalar .NET</dd></div>
               <div><dt data-i18n="req.perm">Permissões</dt><dd data-i18n="req.permValue">Instala por usuário, sem administrador</dd></div>
               <div><dt>SHA-256</dt><dd class="sha"><code id="launcher-sha" title="b8d059dba0d003e9bddd8af3f5d1ddd8a75a40c25ad5e3d56153aadb0f10d465">b8d059dba0d003e9bddd8af3f5d1ddd8a75a40c25ad5e3d56153aadb0f10d465</code><button type="button" id="copy-sha" data-i18n="req.copy">Copiar</button></dd></div>

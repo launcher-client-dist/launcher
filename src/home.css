@@ -157,6 +157,13 @@ strong { color: var(--heading); font-weight: 600; }
 .blocked li + li { margin-top: 6px; }
 .blocked a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .blocked .last { color: var(--text); font-weight: 500; margin: 0; }
+/* Linux: the same box, in the accent colour, with its download button */
+[data-linux-only][hidden] { display: none !important; }
+.linux-box { border-color: rgba(134,217,87,.45); }
+.linux-box h3 { color: var(--accent); }
+.linux-box a.btn { margin-top: 4px; color: var(--on-accent); text-decoration: none; }
+.linux-box .btn .size { font-weight: 500; opacity: .8; }
+.req dd a { color: var(--accent); }
 
 /* requirements */
 .reqs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 960px; margin: 0 auto; }
