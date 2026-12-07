@@ -14,7 +14,7 @@
   const LINUX_URL = `https://github.com/${LAUNCHER_REPO}/releases/latest/download/${LINUX_ASSET}`;
   const WIKI = 'https://wiki.opengea.tech';
 
-  // Fallback release data (launcher v0.3.12, client v0.2.12), refreshed from GitHub on load.
+  // Fallback release data (launcher v0.3.12, client v0.2.15), refreshed from GitHub on load.
   // linuxPublished: the Linux box, its requirements row and the Linux download card show only when the latest launcher
   // release carries LINUX_ASSET (the GitHub API says so on load); set it true here once a release has it, so they also
   // show when the API is unreachable.
@@ -24,9 +24,9 @@
     launcherSha: 'b8d059dba0d003e9bddd8af3f5d1ddd8a75a40c25ad5e3d56153aadb0f10d465',
     linuxPublished: false,
     linuxBytes: 38500000,
-    clientVersion: '0.2.12',
-    clientBytes: 503091464,
-    clientInstalledBytes: 803672489
+    clientVersion: '0.2.15',
+    clientBytes: 534934136,
+    clientInstalledBytes: 814758741
   };
 
   /* ------------------------------------------------------------------ */
