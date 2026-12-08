@@ -162,6 +162,8 @@
       'req.eyebrow': 'What you need',
       'req.title': 'System requirements',
       'req.lead': 'The launcher and the game client run on Windows. To play in the browser, you install nothing.',
+      'req.leadLinux': 'The launcher runs on Windows and on Linux (x86_64); on Linux the game client runs through umu-launcher, Proton or Wine. To play in the browser, you install nothing.',
+      'req.clientLinux': 'Through umu-launcher, Proton or Wine',
       'req.launcher': 'Launcher',
       'req.client': 'Game client',
       'req.os': 'OS',
@@ -306,6 +308,8 @@
       'req.eyebrow': 'O que você precisa',
       'req.title': 'Requisitos do sistema',
       'req.lead': 'O launcher e o cliente do jogo rodam no Windows. Para jogar no navegador, não precisa instalar nada.',
+      'req.leadLinux': 'O launcher roda no Windows e no Linux (x86_64); no Linux o cliente do jogo abre pelo umu-launcher, Proton ou Wine. Para jogar no navegador, não precisa instalar nada.',
+      'req.clientLinux': 'Pelo umu-launcher, Proton ou Wine',
       'req.launcher': 'Launcher',
       'req.client': 'Cliente do jogo',
       'req.os': 'Sistema',
@@ -450,6 +454,8 @@
       'req.eyebrow': 'Lo que necesitas',
       'req.title': 'Requisitos del sistema',
       'req.lead': 'El launcher y el cliente del juego funcionan en Windows. Para jugar en el navegador, no hace falta instalar nada.',
+      'req.leadLinux': 'El launcher funciona en Windows y en Linux (x86_64); en Linux el cliente del juego se abre con umu-launcher, Proton o Wine. Para jugar en el navegador, no hace falta instalar nada.',
+      'req.clientLinux': 'Con umu-launcher, Proton o Wine',
       'req.launcher': 'Launcher',
       'req.client': 'Cliente del juego',
       'req.os': 'Sistema',
@@ -582,6 +588,8 @@
       'req.eyebrow': '你需要什么',
       'req.title': '系统要求',
       'req.lead': '启动器和游戏客户端运行于 Windows。在浏览器中游玩则无需安装任何东西。',
+      'req.leadLinux': '启动器可在 Windows 和 Linux（x86_64）上运行；在 Linux 上，游戏客户端通过 umu-launcher、Proton 或 Wine 运行。在浏览器中游玩则无需安装任何东西。',
+      'req.clientLinux': '通过 umu-launcher、Proton 或 Wine',
       'req.launcher': '启动器',
       'req.client': '游戏客户端',
       'req.os': '系统',
@@ -707,6 +715,7 @@
     $$('[data-download]').forEach((a) => { a.href = DOWNLOAD_URL; });
     $$('[data-linux]').forEach((a) => { a.href = LINUX_URL; });
     $$('[data-linux-only]').forEach((el) => { el.hidden = !release.linuxPublished; });
+    $$('[data-linux-off]').forEach((el) => { el.hidden = release.linuxPublished; });
     markOS();
   }
 

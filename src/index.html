@@ -187,7 +187,7 @@
     <section id="requirements" class="sec">
       <div class="wrap">
         <div class="head center">
-          <div><span class="eyebrow" data-i18n="req.eyebrow">O que você precisa</span><h2 class="px" data-i18n="req.title">Requisitos do sistema</h2><p data-i18n="req.lead">O launcher e o cliente do jogo rodam no Windows. Para jogar no navegador, não precisa instalar nada.</p></div>
+          <div><span class="eyebrow" data-i18n="req.eyebrow">O que você precisa</span><h2 class="px" data-i18n="req.title">Requisitos do sistema</h2><p data-i18n="req.lead" data-linux-off>O launcher e o cliente do jogo rodam no Windows. Para jogar no navegador, não precisa instalar nada.</p><p data-i18n="req.leadLinux" data-linux-only hidden>O launcher roda no Windows e no Linux (x86_64); no Linux o cliente do jogo abre pelo umu-launcher, Proton ou Wine. Para jogar no navegador, não precisa instalar nada.</p></div>
         </div>
         <div class="reqs">
           <div class="req">
@@ -195,7 +195,7 @@
             <dl>
               <div><dt data-i18n="req.os">Sistema</dt><dd data-i18n="req.osValue">Windows 10 / 11 (64 bits)</dd></div>
               <div><dt data-i18n="req.download">Download</dt><dd><span data-rel="launcherSize">66 MB</span> · ClientLauncher.exe</dd></div>
-              <div data-linux-only hidden><dt>Linux</dt><dd><a href="#linux"><span data-rel="linuxSize">39 MB</span> · opengea-launcher</a></dd></div>
+              <div data-linux-only hidden><dt>Linux</dt><dd><a href="#linux">x86_64 · <span data-rel="linuxSize">39 MB</span> · opengea-launcher</a></dd></div>
               <div><dt data-i18n="req.runtime">Runtime</dt><dd data-i18n="req.runtimeValue">Autocontido, sem instalar .NET</dd></div>
               <div><dt data-i18n="req.perm">Permissões</dt><dd data-i18n="req.permValue">Instala por usuário, sem administrador</dd></div>
               <div><dt>SHA-256</dt><dd class="sha"><code id="launcher-sha" title="1d734ace9e1f061fc59bb9b86768cd3eabf4fc37e793aa3a827116a828490c89">1d734ace9e1f061fc59bb9b86768cd3eabf4fc37e793aa3a827116a828490c89</code><button type="button" id="copy-sha" data-i18n="req.copy">Copiar</button></dd></div>
@@ -206,6 +206,7 @@
             <dl>
               <div><dt data-i18n="req.os">Sistema</dt><dd data-i18n="req.osValue">Windows 10 / 11 (64 bits)</dd></div>
               <div><dt data-i18n="req.download">Download</dt><dd data-rel="clientSize">535 MB</dd></div>
+              <div data-linux-only hidden><dt>Linux</dt><dd data-i18n="req.clientLinux">Pelo umu-launcher, Proton ou Wine</dd></div>
               <div><dt data-i18n="req.installed">Tamanho instalado</dt><dd data-rel="clientInstalled">815 MB</dd></div>
               <div><dt data-i18n="req.free">Espaço livre para instalar</dt><dd data-i18n="req.freeValue">≈ 1,3 GB (durante a instalação)</dd></div>
               <div><dt data-i18n="req.updates">Atualizações</dt><dd data-i18n="req.updatesValue">Automáticas, pelo launcher</dd></div>
