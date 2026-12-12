@@ -14,7 +14,7 @@
   const LINUX_URL = `https://github.com/${LAUNCHER_REPO}/releases/latest/download/${LINUX_ASSET}`;
   const WIKI = 'https://wiki.opengea.tech';
 
-  // Fallback release data (launcher v0.3.15, client v0.3.2), refreshed from GitHub on load.
+  // Fallback release data (launcher v0.3.15, client v0.3.3), refreshed from GitHub on load.
   // linuxPublished: the Linux box, its requirements row and the Linux download card show only when the latest launcher
   // release carries LINUX_ASSET (the GitHub API says so on load); set it true here once a release has it, so they also
   // show when the API is unreachable.
@@ -24,9 +24,9 @@
     launcherSha: '86d75fc99b2ac7d8dd1217e0b839875588e83144327cec6fe21bd516a0478d7a',
     linuxPublished: true,
     linuxBytes: 38515991,
-    clientVersion: '0.3.2',
-    clientBytes: 545783421,
-    clientInstalledBytes: 830214880
+    clientVersion: '0.3.3',
+    clientBytes: 545803831,
+    clientInstalledBytes: 830256132
   };
 
   /* ------------------------------------------------------------------ */
@@ -135,8 +135,8 @@
       'slide.analyzers.title': 'Hunt analyzers',
       'slide.analyzers.text': 'Watch your damage, your loot and your experience per hour while you hunt.',
       'slide.season1.tag': 'Season 1',
-      'slide.season1.title': 'Yggdrasil opens on December 12',
-      'slide.season1.text': 'Seasons arrive with a new world to explore and its own Trait Tree. No reset: nothing you have earned is lost.',
+      'slide.season1.title': 'Yggdrasil is open',
+      'slide.season1.text': 'The first Season is live: a new world to explore and its own Trait Tree. Play now. No reset: nothing you have earned is lost.',
       'world.eyebrow': 'The world',
       'world.title': "Who you'll meet",
       'world.text': 'From the roads near town to the deepest caves.',
@@ -284,8 +284,8 @@
       'slide.analyzers.title': 'Analisadores de caçada',
       'slide.analyzers.text': 'Veja o seu dano, o loot e a experiência por hora enquanto caça.',
       'slide.season1.tag': 'Temporada 1',
-      'slide.season1.title': 'Yggdrasil abre em 12 de dezembro',
-      'slide.season1.text': 'As Temporadas chegam com um novo mundo para explorar e sua própria Árvore de Talentos. Sem reset: nada do que você conquistou se perde.',
+      'slide.season1.title': 'Yggdrasil está aberta',
+      'slide.season1.text': 'A primeira Temporada está no ar: um novo mundo para explorar e sua própria Árvore de Talentos. Jogue agora. Sem reset: nada do que você conquistou se perde.',
       'world.eyebrow': 'O mundo',
       'world.title': 'Quem você vai encontrar',
       'world.text': 'Das estradas perto da cidade até as cavernas mais fundas.',
@@ -433,8 +433,8 @@
       'slide.analyzers.title': 'Analizadores de caza',
       'slide.analyzers.text': 'Mira tu daño, tu botín y tu experiencia por hora mientras cazas.',
       'slide.season1.tag': 'Temporada 1',
-      'slide.season1.title': 'Yggdrasil abre el 12 de diciembre',
-      'slide.season1.text': 'Llegan las Temporadas, con un nuevo mundo por explorar y su propio Árbol de Talentos. Sin reinicio: no pierdes nada de lo que has ganado.',
+      'slide.season1.title': 'Yggdrasil está abierta',
+      'slide.season1.text': 'La primera Temporada ya está en marcha: un nuevo mundo por explorar y su propio Árbol de Talentos. Juega ya. Sin reinicio: no pierdes nada de lo que has ganado.',
       'world.eyebrow': 'El mundo',
       'world.title': 'A quién vas a encontrar',
       'world.text': 'Desde los caminos cerca de la ciudad hasta las cuevas más profundas.',
@@ -570,8 +570,8 @@
       'slide.analyzers.title': '狩猎分析器',
       'slide.analyzers.text': '狩猎时实时查看每小时的伤害、战利品与经验。',
       'slide.season1.tag': '第一赛季',
-      'slide.season1.title': 'Yggdrasil 将于 12 月 12 日开启',
-      'slide.season1.text': '赛季来了：一个全新的世界等你探索，还有专属的天赋树。不重置：你获得的一切都不会失去。',
+      'slide.season1.title': 'Yggdrasil 现已开启',
+      'slide.season1.text': '第一赛季现已开启：一个全新的世界等你探索，还有专属的天赋树。立即开玩。不重置：你获得的一切都不会失去。',
       'world.eyebrow': '游戏世界',
       'world.title': '你将遇见谁',
       'world.text': '从城镇附近的道路，到最深的洞穴。',
